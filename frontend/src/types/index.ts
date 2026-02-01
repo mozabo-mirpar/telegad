@@ -9,11 +9,36 @@ export interface User {
   evmAddress: string | null;
   depositWalletId: string | null;
   totalDeposited: string;
+  totalWithdrawn: string;
   createdAt: string;
   updatedAt: string | null;
   isActive: boolean;
   isUpdatable: boolean;
   version: number;
+}
+
+export type WithdrawStatus =
+  | 'pending'
+  | 'quoted'
+  | 'approved'
+  | 'sent'
+  | 'failed_at_pending'
+  | 'failed_at_quoted'
+  | 'failed_at_approved';
+
+export interface Withdraw {
+  id: string;
+  userId: string;
+  amount: string;
+  destinationAddress: string;
+  destinationChainId: number;
+  destinationCoinType: number;
+  destinationTokenAddress: string;
+  status: WithdrawStatus;
+  retry: number;
+  txHash: string | null;
+  createdAt: string;
+  updatedAt: string | null;
 }
 
 export interface NetworkToken {

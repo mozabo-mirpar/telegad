@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { User, NetworksResponse } from '../types';
+import type { User, NetworksResponse, Withdraw } from '../types';
 
 const PRODUCTION_API_URL = 'https://api-telegad.paytopedia.top';
 
@@ -34,6 +34,18 @@ export const userApi = {
   /** Fetch balance from Depositron, update user on backend, return updated user. */
   refreshBalance: (): Promise<User> =>
     api.post('/users/me/refresh-balance').then((res) => res.data),
+
+  getWithdraws: (): Promise<Withdraw[]> =>
+    api.get('/users/me/withdraws').then((res) => res.data),
+
+  createWithdraw: (dto: {
+    amount: string;
+    destinationAddress: string;
+    destinationChainId: number;
+    destinationCoinType: number;
+    destinationTokenAddress: string;
+  }): Promise<Withdraw> =>
+    api.post('/users/me/withdraw', dto).then((res) => res.data),
 };
 
 export const networksApi = {

@@ -27,6 +27,9 @@ export class User extends BaseEntity {
   @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
   totalDeposited: string | null;
 
+  @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
+  totalWithdrawn: string | null;
+
   get domain(): string {
     return 'user';
   }

@@ -5,12 +5,14 @@ import { DepositronModule } from './depositron/depositron.module';
 import { NetworksModule } from './networks/networks.module';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
+import { WithdrawModule } from './withdraw/withdraw.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     DepositronModule,
     NetworksModule,
+    WithdrawModule,
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({

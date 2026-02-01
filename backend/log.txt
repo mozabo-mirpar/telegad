@@ -525,3 +525,302 @@ canActivate
 canActivate
 canActivate
 canActivate
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +41ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +99ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:00 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +290ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +62ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3110096  - [39m02/01/2026, 5:07:01 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +201ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +68ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +112ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +9ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +426ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:14 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +108ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +14ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +7ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +6ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3112601  - [39m02/01/2026, 5:08:15 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +234ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +40ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +57ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +254ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +35ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3113699  - [39m02/01/2026, 5:08:58 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +112ms[39m
+Telegad API running at http://localhost:9383
+Withdraw pending job error bd8a1688-ba9e-48af-8b72-93865c099934 Error: execution reverted: "ERC20: transfer amount exceeds balance" (action="estimateGas", data="0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000", reason="ERC20: transfer amount exceeds balance", transaction={ "data": "0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710", "from": "0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert={ "args": [ "ERC20: transfer amount exceeds balance" ], "name": "Error", "signature": "Error(string)" }, code=CALL_EXCEPTION, version=6.16.0)
+    at makeError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/utils/errors.ts:698:21)
+    at getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:118:21)
+    at AbiCoder.getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:235:16)
+    at JsonRpcProvider.getRpcError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:1016:32)
+    at <anonymous> (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:571:45)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'CALL_EXCEPTION',
+  action: 'estimateGas',
+  data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000',
+  reason: 'ERC20: transfer amount exceeds balance',
+  transaction: {
+    to: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    data: '0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710',
+    from: '0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321'
+  },
+  invocation: null,
+  revert: {
+    signature: 'Error(string)',
+    name: 'Error',
+    args: [ 'ERC20: transfer amount exceeds balance' ]
+  },
+  shortMessage: 'execution reverted: "ERC20: transfer amount exceeds balance"',
+  info: {
+    error: {
+      code: 3,
+      message: 'execution reverted: ERC20: transfer amount exceeds balance',
+      data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000'
+    },
+    payload: {
+      method: 'eth_estimateGas',
+      params: [Array],
+      id: 3,
+      jsonrpc: '2.0'
+    }
+  }
+}
+Withdraw pending job error bd8a1688-ba9e-48af-8b72-93865c099934 Error: execution reverted: "ERC20: transfer amount exceeds balance" (action="estimateGas", data="0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000", reason="ERC20: transfer amount exceeds balance", transaction={ "data": "0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710", "from": "0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert={ "args": [ "ERC20: transfer amount exceeds balance" ], "name": "Error", "signature": "Error(string)" }, code=CALL_EXCEPTION, version=6.16.0)
+    at makeError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/utils/errors.ts:698:21)
+    at getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:118:21)
+    at AbiCoder.getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:235:16)
+    at JsonRpcProvider.getRpcError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:1016:32)
+    at <anonymous> (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:571:45)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'CALL_EXCEPTION',
+  action: 'estimateGas',
+  data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000',
+  reason: 'ERC20: transfer amount exceeds balance',
+  transaction: {
+    to: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    data: '0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710',
+    from: '0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321'
+  },
+  invocation: null,
+  revert: {
+    signature: 'Error(string)',
+    name: 'Error',
+    args: [ 'ERC20: transfer amount exceeds balance' ]
+  },
+  shortMessage: 'execution reverted: "ERC20: transfer amount exceeds balance"',
+  info: {
+    error: {
+      code: 3,
+      message: 'execution reverted: ERC20: transfer amount exceeds balance',
+      data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000'
+    },
+    payload: {
+      method: 'eth_estimateGas',
+      params: [Array],
+      id: 6,
+      jsonrpc: '2.0'
+    }
+  }
+}
+Withdraw pending job error bd8a1688-ba9e-48af-8b72-93865c099934 Error: execution reverted: "ERC20: transfer amount exceeds balance" (action="estimateGas", data="0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000", reason="ERC20: transfer amount exceeds balance", transaction={ "data": "0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710", "from": "0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert={ "args": [ "ERC20: transfer amount exceeds balance" ], "name": "Error", "signature": "Error(string)" }, code=CALL_EXCEPTION, version=6.16.0)
+    at makeError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/utils/errors.ts:698:21)
+    at getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:118:21)
+    at AbiCoder.getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:235:16)
+    at JsonRpcProvider.getRpcError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:1016:32)
+    at <anonymous> (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:571:45)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'CALL_EXCEPTION',
+  action: 'estimateGas',
+  data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000',
+  reason: 'ERC20: transfer amount exceeds balance',
+  transaction: {
+    to: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    data: '0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710',
+    from: '0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321'
+  },
+  invocation: null,
+  revert: {
+    signature: 'Error(string)',
+    name: 'Error',
+    args: [ 'ERC20: transfer amount exceeds balance' ]
+  },
+  shortMessage: 'execution reverted: "ERC20: transfer amount exceeds balance"',
+  info: {
+    error: {
+      code: 3,
+      message: 'execution reverted: ERC20: transfer amount exceeds balance',
+      data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000'
+    },
+    payload: {
+      method: 'eth_estimateGas',
+      params: [Array],
+      id: 9,
+      jsonrpc: '2.0'
+    }
+  }
+}
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:48 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +77ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +11ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +9ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +132ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +451ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +85ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +15ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +6ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3134877  - [39m02/01/2026, 5:21:49 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +224ms[39m
+Telegad API running at http://localhost:9383
+transfer 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 0x12b002bF50bBd4ac670705C58e8DB48E86b7A681 10000n
+Withdraw pending job error bd8a1688-ba9e-48af-8b72-93865c099934 Error: execution reverted: "ERC20: transfer amount exceeds balance" (action="estimateGas", data="0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000", reason="ERC20: transfer amount exceeds balance", transaction={ "data": "0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710", "from": "0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert={ "args": [ "ERC20: transfer amount exceeds balance" ], "name": "Error", "signature": "Error(string)" }, code=CALL_EXCEPTION, version=6.16.0)
+    at makeError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/utils/errors.ts:698:21)
+    at getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:118:21)
+    at AbiCoder.getBuiltinCallException (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/abi/abi-coder.ts:235:16)
+    at JsonRpcProvider.getRpcError (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:1016:32)
+    at <anonymous> (/root/sepehr/telegad/telegad-back/backend/node_modules/ethers/src.ts/providers/provider-jsonrpc.ts:571:45)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'CALL_EXCEPTION',
+  action: 'estimateGas',
+  data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000',
+  reason: 'ERC20: transfer amount exceeds balance',
+  transaction: {
+    to: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    data: '0xa9059cbb00000000000000000000000012b002bf50bbd4ac670705c58e8db48e86b7a6810000000000000000000000000000000000000000000000000000000000002710',
+    from: '0x317e8DD41738063c13f3E1Be60b9Cad767Ef0321'
+  },
+  invocation: null,
+  revert: {
+    signature: 'Error(string)',
+    name: 'Error',
+    args: [ 'ERC20: transfer amount exceeds balance' ]
+  },
+  shortMessage: 'execution reverted: "ERC20: transfer amount exceeds balance"',
+  info: {
+    error: {
+      code: 3,
+      message: 'execution reverted: ERC20: transfer amount exceeds balance',
+      data: '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000'
+    },
+    payload: {
+      method: 'eth_estimateGas',
+      params: [Array],
+      id: 3,
+      jsonrpc: '2.0'
+    }
+  }
+}
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:24 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +66ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +145ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +370ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +56ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +15ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3139252  - [39m02/01/2026, 5:24:25 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +193ms[39m
+Telegad API running at http://localhost:9383
+transfer 0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2 0x12b002bF50bBd4ac670705C58e8DB48E86b7A681 10000n
