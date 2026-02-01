@@ -1,0 +1,527 @@
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +38ms[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +335ms[39m
+[32m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[31m[Nest] 1590035  - [39m02/01/2026, 1:21:05 AM [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mUnknownDependenciesException [Error]: Nest can't resolve dependencies of the TelegramAuthGuard (?). Please make sure that the argument AuthService at index [0] is available in the UserModule context.
+
+Potential solutions:
+- Is UserModule a valid NestJS module?
+- If AuthService is a provider, is it part of the current UserModule?
+- If AuthService is exported from a separate @Module, is that module imported within UserModule?
+  @Module({
+    imports: [ /* the Module containing AuthService */ ]
+  })
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.lookupComponentInParentModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:290:19[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at async resolveParam [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:140:38[90m)[39m
+    at async Promise.all (index 0)
+    at async Injector.resolveConstructorParams [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:169:27[90m)[39m
+    at async Injector.loadInstance [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:75:13[90m)[39m
+    at async Injector.loadInjectable [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:99:9[90m)[39m
+    at async [90m/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/instance-loader.js:80:13
+    at async Promise.all (index 0)
+    at async InstanceLoader.createInstancesOfInjectables [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/instance-loader.js:79:9[90m)[39m {
+  type: [32m'TelegramAuthGuard'[39m,
+  context: {
+    index: [33m0[39m,
+    dependencies: [
+      [36m[class AuthService][39m
+    ],
+    name: [36m[class AuthService][39m
+  },
+  metadata: {
+    id: [32m'fc60fb060a200f13596c9'[39m
+  },
+  moduleRef: {
+    id: [32m'481dfd49937ca2b8cd56b'[39m
+  }
+}
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +45ms[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +14ms[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +321ms[39m
+[32m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[31m[Nest] 1591691  - [39m02/01/2026, 1:21:57 AM [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mUnknownDependenciesException [Error]: Nest can't resolve dependencies of the TelegramAuthGuard (?). Please make sure that the argument AuthService at index [0] is available in the UserModule context.
+
+Potential solutions:
+- Is UserModule a valid NestJS module?
+- If AuthService is a provider, is it part of the current UserModule?
+- If AuthService is exported from a separate @Module, is that module imported within UserModule?
+  @Module({
+    imports: [ /* the Module containing AuthService */ ]
+  })
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.lookupComponentInParentModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:290:19[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at async resolveParam [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:140:38[90m)[39m
+    at async Promise.all (index 0)
+    at async Injector.resolveConstructorParams [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:169:27[90m)[39m
+    at async Injector.loadInstance [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:75:13[90m)[39m
+    at async Injector.loadInjectable [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/injector.js:99:9[90m)[39m
+    at async [90m/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/instance-loader.js:80:13
+    at async Promise.all (index 0)
+    at async InstanceLoader.createInstancesOfInjectables [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/injector/instance-loader.js:79:9[90m)[39m {
+  type: [32m'TelegramAuthGuard'[39m,
+  context: {
+    index: [33m0[39m,
+    dependencies: [
+      [36m[class AuthService][39m
+    ],
+    name: [36m[class AuthService][39m
+  },
+  metadata: {
+    id: [32m'a53d75228dc50abf06adf'[39m
+  },
+  moduleRef: {
+    id: [32m'11bffd72ad80f2a8aa618'[39m
+  }
+}
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 1592797  - [39m02/01/2026, 1:22:34 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[31m[Nest] 1592797  - [39m02/01/2026, 1:22:34 AM [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mUndefinedModuleException [Error]: Nest cannot create the AuthModule instance.
+The module at index [0] of the AuthModule "imports" array is undefined.
+
+Potential causes:
+- A circular dependency between modules. Use forwardRef() to avoid it. Read more: https://docs.nestjs.com/fundamentals/circular-dependency
+- The module at index [0] is of type "undefined". Check your import statements and the type of the module.
+
+Scope [AppModule -> UserModule]
+    at DependenciesScanner.scanForModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:64:23[90m)[39m
+    at async DependenciesScanner.scanForModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:72:32[90m)[39m
+    at async DependenciesScanner.scanForModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:72:32[90m)[39m
+    at async DependenciesScanner.scan [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:28:9[90m)[39m
+    at async [90m/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/nest-factory.js:111:17
+    at async ExceptionsZone.asyncRun [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/errors/exceptions-zone.js:22:13[90m)[39m
+    at async NestFactoryStatic.initialize [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/nest-factory.js:110:13[90m)[39m
+    at async NestFactoryStatic.create [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/nest-factory.js:43:9[90m)[39m
+    at async bootstrap [90m(/root/sepehr/telegad-back/backend/[39msrc/main.ts:6:15[90m)[39m
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 1594447  - [39m02/01/2026, 1:23:35 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[31m[Nest] 1594447  - [39m02/01/2026, 1:23:35 AM [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mUndefinedModuleException [Error]: Nest cannot create the AuthModule instance.
+The module at index [0] of the AuthModule "imports" array is undefined.
+
+Potential causes:
+- A circular dependency between modules. Use forwardRef() to avoid it. Read more: https://docs.nestjs.com/fundamentals/circular-dependency
+- The module at index [0] is of type "undefined". Check your import statements and the type of the module.
+
+Scope [AppModule -> UserModule]
+    at DependenciesScanner.scanForModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:64:23[90m)[39m
+    at async DependenciesScanner.scanForModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:72:32[90m)[39m
+    at async DependenciesScanner.scanForModules [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:72:32[90m)[39m
+    at async DependenciesScanner.scan [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/scanner.js:28:9[90m)[39m
+    at async [90m/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/nest-factory.js:111:17
+    at async ExceptionsZone.asyncRun [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/errors/exceptions-zone.js:22:13[90m)[39m
+    at async NestFactoryStatic.initialize [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/nest-factory.js:110:13[90m)[39m
+    at async NestFactoryStatic.create [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/nest-factory.js:43:9[90m)[39m
+    at async bootstrap [90m(/root/sepehr/telegad-back/backend/[39msrc/main.ts:6:15[90m)[39m
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +34ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +317ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:10 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:11 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +648ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:11 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +6ms[39m
+[32m[Nest] 1597575  - [39m02/01/2026, 1:25:11 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +12ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:45 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:45 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +54ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:45 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:45 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:45 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:45 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +461ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +497ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 2289527  - [39m02/01/2026, 8:44:46 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +9ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:42 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:42 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +49ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:42 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:42 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:42 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:42 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +348ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +502ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +15ms[39m
+[32m[Nest] 2299737  - [39m02/01/2026, 8:50:43 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +5ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:16 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:16 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +49ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:16 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:16 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:16 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:16 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:17 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +460ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:17 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:17 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:17 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:18 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +658ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:18 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +9ms[39m
+[32m[Nest] 2318118  - [39m02/01/2026, 9:02:18 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +4ms[39m
+Telegad API running at http://localhost:9383
+canActivate
+canActivate
+canActivate
+getMe User {
+  telegramId: '136307890',
+  telegramUsername: 'sepehrmnp',
+  firstName: 'sepehrmnp',
+  lastName: '',
+  photoUrl: 'https://t.me/i/userpic/320/0cF1ae2xouyumiu2loKuBTjrPg366g_SN24d3QCdVO8.svg',
+  updatedAt: 2026-02-01T09:03:27.649Z,
+  id: '06438f1d-6eca-493d-bd81-a1318cfa49e2',
+  createdAt: 2026-02-01T09:03:27.649Z,
+  deletedAt: null,
+  isActive: true,
+  isUpdatable: true,
+  version: 1
+}
+[31m[Nest] 2318118  - [39m02/01/2026, 9:03:27 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mQueryFailedError: duplicate key value violates unique constraint "UQ_df18d17f84763558ac84192c754"
+    at PostgresQueryRunner.query [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/driver/src/driver/postgres/PostgresQueryRunner.ts:325:19[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at async InsertQueryBuilder.execute [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/query-builder/src/query-builder/InsertQueryBuilder.ts:164:33[90m)[39m
+    at async SubjectExecutor.executeInsertOperations [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/persistence/src/persistence/SubjectExecutor.ts:435:42[90m)[39m
+    at async SubjectExecutor.execute [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/persistence/src/persistence/SubjectExecutor.ts:137:9[90m)[39m
+    at async EntityPersistExecutor.execute [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/persistence/src/persistence/EntityPersistExecutor.ts:182:21[90m)[39m
+    at async AuthService.authenticateWithInitData [90m(/root/sepehr/telegad-back/backend/[39msrc/auth/auth.service.ts:37:14[90m)[39m
+    at async TelegramAuthGuard.canActivate [90m(/root/sepehr/telegad-back/backend/[39msrc/auth/guards/telegram-auth.guard.ts:22:18[90m)[39m
+    at async GuardsConsumer.tryActivate [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/guards/guards-consumer.js:22:17[90m)[39m
+    at async canActivateFn [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/router/router-execution-context.js:135:33[90m)[39m {
+  query: [32m'INSERT INTO "users"("id", "createdAt", "updatedAt", "deletedAt", "isActive", "isUpdatable", "version", "telegramId", "telegramUsername", "firstName", "lastName", "photoUrl") VALUES (DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, 1, $1, $2, $3, $4, $5) RETURNING "id", "createdAt", "updatedAt", "deletedAt", "isActive", "isUpdatable", "version"'[39m,
+  parameters: [
+    [32m'136307890'[39m,
+    [32m'sepehrmnp'[39m,
+    [32m'sepehrmnp'[39m,
+    [32m''[39m,
+    [32m'https://t.me/i/userpic/320/0cF1ae2xouyumiu2loKuBTjrPg366g_SN24d3QCdVO8.svg'[39m
+  ],
+  driverError: error: duplicate key value violates unique constraint "UQ_df18d17f84763558ac84192c754"
+      at [90m/root/sepehr/telegad-back/backend/[39mnode_modules/[4mpg[24m/lib/client.js:624:17
+  [90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+      at async PostgresQueryRunner.query [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/driver/src/driver/postgres/PostgresQueryRunner.ts:254:25[90m)[39m
+      at async InsertQueryBuilder.execute [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/query-builder/src/query-builder/InsertQueryBuilder.ts:164:33[90m)[39m
+      at async SubjectExecutor.executeInsertOperations [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/persistence/src/persistence/SubjectExecutor.ts:435:42[90m)[39m
+      at async SubjectExecutor.execute [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/persistence/src/persistence/SubjectExecutor.ts:137:9[90m)[39m
+      at async EntityPersistExecutor.execute [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4mtypeorm[24m/persistence/src/persistence/EntityPersistExecutor.ts:182:21[90m)[39m
+      at async AuthService.authenticateWithInitData [90m(/root/sepehr/telegad-back/backend/[39msrc/auth/auth.service.ts:37:14[90m)[39m
+      at async TelegramAuthGuard.canActivate [90m(/root/sepehr/telegad-back/backend/[39msrc/auth/guards/telegram-auth.guard.ts:22:18[90m)[39m
+      at async GuardsConsumer.tryActivate [90m(/root/sepehr/telegad-back/backend/[39mnode_modules/[4m@nestjs[24m/core/guards/guards-consumer.js:22:17[90m)[39m {
+    length: [33m238[39m,
+    severity: [32m'ERROR'[39m,
+    code: [32m'23505'[39m,
+    detail: [32m'Key ("telegramId")=(136307890) already exists.'[39m,
+    hint: [90mundefined[39m,
+    position: [90mundefined[39m,
+    internalPosition: [90mundefined[39m,
+    internalQuery: [90mundefined[39m,
+    where: [90mundefined[39m,
+    schema: [32m'public'[39m,
+    table: [32m'users'[39m,
+    column: [90mundefined[39m,
+    dataType: [90mundefined[39m,
+    constraint: [32m'UQ_df18d17f84763558ac84192c754'[39m,
+    file: [32m'nbtinsert.c'[39m,
+    line: [32m'666'[39m,
+    routine: [32m'_bt_check_unique'[39m
+  },
+  length: [33m238[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'23505'[39m,
+  detail: [32m'Key ("telegramId")=(136307890) already exists.'[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [32m'public'[39m,
+  table: [32m'users'[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [32m'UQ_df18d17f84763558ac84192c754'[39m,
+  file: [32m'nbtinsert.c'[39m,
+  line: [32m'666'[39m,
+  routine: [32m'_bt_check_unique'[39m
+}
+canActivate
+getMe User {
+  id: '06438f1d-6eca-493d-bd81-a1318cfa49e2',
+  createdAt: 2026-02-01T09:03:27.649Z,
+  updatedAt: 2026-02-01T09:04:27.199Z,
+  deletedAt: null,
+  isActive: true,
+  isUpdatable: true,
+  version: 2,
+  telegramId: '136307890',
+  telegramUsername: 'sepehrmnp',
+  firstName: 'sepehrmnp',
+  lastName: '',
+  photoUrl: 'https://t.me/i/userpic/320/0cF1ae2xouyumiu2loKuBTjrPg366g_SN24d3QCdVO8.svg'
+}
+canActivate
+getMe User {
+  id: '06438f1d-6eca-493d-bd81-a1318cfa49e2',
+  createdAt: 2026-02-01T09:03:27.649Z,
+  updatedAt: 2026-02-01T09:04:27.569Z,
+  deletedAt: null,
+  isActive: true,
+  isUpdatable: true,
+  version: 3,
+  telegramId: '136307890',
+  telegramUsername: 'sepehrmnp',
+  firstName: 'sepehrmnp',
+  lastName: '',
+  photoUrl: 'https://t.me/i/userpic/320/0cF1ae2xouyumiu2loKuBTjrPg366g_SN24d3QCdVO8.svg'
+}
+canActivate
+getMe User {
+  telegramId: '136307890',
+  telegramUsername: 'sepehrmnp',
+  firstName: 'sepehrmnp',
+  lastName: '',
+  photoUrl: 'https://t.me/i/userpic/320/0cF1ae2xouyumiu2loKuBTjrPg366g_SN24d3QCdVO8.svg',
+  updatedAt: 2026-02-01T09:11:43.188Z,
+  id: '7f168b62-c92a-4a8a-95d2-649635502ad4',
+  createdAt: 2026-02-01T09:11:43.188Z,
+  deletedAt: null,
+  isActive: true,
+  isUpdatable: true,
+  version: 1
+}
+canActivate
+getMe User {
+  id: '7f168b62-c92a-4a8a-95d2-649635502ad4',
+  createdAt: 2026-02-01T09:11:43.188Z,
+  updatedAt: 2026-02-01T09:11:43.561Z,
+  deletedAt: null,
+  isActive: true,
+  isUpdatable: true,
+  version: 2,
+  telegramId: '136307890',
+  telegramUsername: 'sepehrmnp',
+  firstName: 'sepehrmnp',
+  lastName: '',
+  photoUrl: 'https://t.me/i/userpic/320/0cF1ae2xouyumiu2loKuBTjrPg366g_SN24d3QCdVO8.svg'
+}
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +38ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:36 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +80ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +239ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +611ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +10ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2436837  - [39m02/01/2026, 10:10:37 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +4ms[39m
+Telegad API running at http://localhost:9383
+canActivate
+canActivate
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +30ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +62ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +220ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +574ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +6ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2452161  - [39m02/01/2026, 10:19:20 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +9ms[39m
+Telegad API running at http://localhost:9383
+canActivate
+canActivate
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +42ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +82ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +279ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +567ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 2481864  - [39m02/01/2026, 10:36:34 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +146ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +37ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +99ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +332ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +975ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2502013  - [39m02/01/2026, 10:47:55 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +206ms[39m
+Telegad API running at http://localhost:9383
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +35ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +79ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +214ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:41 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +552ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2568139  - [39m02/01/2026, 11:24:42 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +122ms[39m
+Telegad API running at http://localhost:9383
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate
+canActivate

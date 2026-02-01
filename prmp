@@ -1,0 +1,156 @@
+there is a hackathon for telegram minibot to do the following, 
+```
+Build an MVP Telegram Mini App for an ads marketplace that connects channel owners and advertisers, using an escrow-style deal flow.
+
+MVP Scope
+1) Marketplace model (both sides must be supported)
+
+Channel owner listings:
+Channel owner lists their channel, sets pricing, and adds a bot as an admin (for stats verification and future auto-posting).
+
+Extra: think about PR manager flow and ability to add 1+ users to manage channel, for example fetch admins of the channel with selected rights. You must re-check if user still an admin on financial and other important operations.
+
+Advertiser requests:
+Advertiser creates a request/campaign brief; channel owners (influencers) can apply.
+
+Both entry points must converge into a single unified workflow for negotiation, approvals, escrow, and auto-posting. For messaging, use a text bot; don't create a chat in a mini-app.
+
+Implement practical filters for both offer types(pricing, subscribers, views, etc.)
+
+2) Verified channel stats (from Telegram)
+Automatically fetch and display verified channel stats available via Telegram, including (at minimum):
+— subscribers
+— average views / reach
+— language charts
+— Telegram Premium stats
+— any other metrics exposed by Telegram channel analytics
+
+3) Ad formats and pricing
+Support setting prices for different ad formats within a single channel, eg.: post, forward/repost, story, and other formats you deem suitable, but only post is OK for MVP. This should be a free format rather than a strict ad type.
+
+4) Escrow deal flow based on TON
+Implement an escrow-style flow:
+payment by advertiser → funds held by us → auto-posting confirms delivery → release or refund
+This should be secure; it is recommended to use a new address/wallet for each deal or for each user, except for a hot wallet.
+Include basic lifecycle controls such as:
+— auto-cancel / timeout if the deal stalls (no activity for X time)
+— clear deal statuses and transitions
+
+5) Creative approval workflow
+A clear approval loop must exist:
+advertiser submits preferences / brief → channel owner accepts or rejects → if accepted, channel owner drafts the post and submits it for review → advertiser approves or requests edits → once approved, the post is auto-published at the agreed time
+
+6) Auto-posting
+Auto-post the approved creative to the channel and verify it's not deleted, edited, etc. — verify that creative is done and stay in channel for enough time before releasing funds to channel owner.
+
+Stack
+We do not restrict the tech stack. We want to see your product thinking, engineering decisions, and system design. Your code should be clean and ready to opensource.
+Backend is the main focus. If you’re short on frontend capacity, a lightweight UI is acceptable, prioritize working flows over visual polish, it can be vibecoded, for reference use other tools on tools.tg
+
+Prize
+
+The grant is a paid build budget. The winner will receive milestone-based compensation to continue development with us while we remain the product owner and handle everything except engineering; rev-share is negotiable.
+
+
+Submission
+GitHub repo + README (run/deploy instructions)
+Demo: a test bot deployed on Telegram
+Short written project overview (architecture, key decisions, future thoughts, and known limitations) — can be on Github. Specify percentage of code written by AI here.
+
+Ask questions in @tools_community
+
+```
+
+okay first plan what we should do for it.
+
+also for saving money, we will work for now with EVM chains, will save the hot wallet in the base blockchain: chaiid and cointype of 8453.
+
+when a user connects to the miniapp, it gets address for deposit from another my service called depositron:
+curl -X 'POST' \
+  'https://depositron.plutonlabs.xyz/v1/deposit-accounts?addressTypes=EVM' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "destinationChainId": 8453,
+  "destinationCoinType": 8453,
+  "destinationTokenAddress": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+  "policyType": "bridge_via_pluton",
+  "receiverAddress": "ADDRESS_OF_RECIEVER_FROM_ENV"
+}'
+
+this way it generates address for bsc, arbitrum  and base that users can send:
+{
+  "depositWalletId": "812f3270-e815-4e07-8c01-4e44c8e2ae02",
+  "hdWalletId": "7b74b2b7-83d1-4d6b-b06b-418517086595",
+  "index": 3,
+  "policy": {
+    "DepositWalletID": "812f3270-e815-4e07-8c01-4e44c8e2ae02",
+    "PolicyType": "bridge_via_pluton",
+    "DestinationChainID": 8453,
+    "DestinationCoinType": 8453,
+    "DestinationTokenAddress": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+    "ReceiverAddress": "ADDRESS_OF_RECIEVER_FROM_ENV",
+    "CreatedAt": "2026-01-31T23:44:19.778375902Z",
+    "UpdatedAt": "2026-01-31T23:44:19.778376091Z"
+  },
+  "addresses": [
+    {
+      "type": "EVM",
+      "address": "0xa74084fbc6b99f3cb547c9e41e5d6e5407569eb2",
+      "derivationPath": "m/44'/60'/0'/0/3",
+      "status": "exists",
+      "chains": [
+        {
+          "chainId": 56,
+          "coinType": 714,
+          "active": true
+        },
+        {
+          "chainId": 8453,
+          "coinType": 8453,
+          "active": true
+        },
+        {
+          "chainId": 42161,
+          "coinType": 9001,
+          "active": true
+        }
+      ]
+    }
+  ]
+}
+then we can get statuse from server of depositron withe the following:
+curl -X 'GET' \
+  'https://depositron.plutonlabs.xyz/v1/wallets/status?address=0xd3238a43a737cb6a5e47bb89b9e802f419e55aec&type=EVM' \
+  -H 'accept: application/json'
+withe the result of:
+{
+  "depositWalletId": "7add152f-1a5f-4f64-aed6-30f41fd9b743",
+  "address": "0xd3238a43a737cb6a5e47bb89b9e802f419e55aec",
+  "type": "evm",
+  "totalAmountOut": "99237",
+  "deposits": [
+    {
+      "id": "6960b06e-5f4d-49f4-86ec-a468f160b560",
+      "depositWalletId": "7add152f-1a5f-4f64-aed6-30f41fd9b743",
+      "sourceChainId": 42161,
+      "sourceCoinType": 9001,
+      "sourceTokenAddress": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "txHash": "0x95e3aaaffecd58724751e6fb972610a74f1f2461c9aa86140aafafccc33dfd75",
+      "blockNumber": 427255348,
+      "logIndex": 10,
+      "amount": "100000",
+      "amountOut": "99237",
+      "status": "done",
+      "retryCount": 1,
+      "quoteRetryCount": 3,
+      "seenAt": "2026-01-31T19:52:20.115993Z",
+      "createdAt": "2026-01-31T19:52:20.11998Z",
+      "updatedAt": "2026-02-01T00:18:25.425259Z"
+    }
+  ]
+}
+wich we can see the amount and see how much the user have deposited(can be saved in a database)
+
+okay for now i think it is better to start with a simple miniapp that uses seamles authentication from telegram and save the user if not already present, and gives back his name
+
