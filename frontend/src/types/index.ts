@@ -68,3 +68,37 @@ export interface NetworksResponse {
   data: NetworkItem[];
   error: string | null;
 }
+
+export interface UserChannel {
+  id: string;
+  userId: string;
+  channelUsername: string;
+  role: string;
+  postPrice: string | null;
+  subscriberCount: number | null;
+  statsFetchedAt: string | null;
+  channelName: string | null;
+  channelPhotoFileId: string | null;
+  adTimeHours: number;
+  createdAt: string;
+}
+
+export interface Post {
+  id: string;
+  userId: string;
+  telegramMessageId: string | null;
+  content: Record<string, unknown>;
+  scheduledPublishAt: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+}
+
+export interface AvailableChannelsResponse {
+  channels: UserChannel[];
+  total: number;
+}
+
+export interface PostsResponse {
+  posts: Post[];
+  total: number;
+}

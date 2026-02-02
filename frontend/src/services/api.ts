@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { User, NetworksResponse, Withdraw } from '../types';
+import type { User, NetworksResponse, Withdraw, UserChannel, Post, PostsResponse, AvailableChannelsResponse } from '../types';
 
 const PRODUCTION_API_URL = 'https://api-telegad.paytopedia.top';
 
@@ -46,6 +46,36 @@ export const userApi = {
     destinationTokenAddress: string;
   }): Promise<Withdraw> =>
     api.post('/users/me/withdraw', dto).then((res) => res.data),
+
+  getChannels: (): Promise<UserChannel[]> =>
+    api.get('/users/me/channels').then((res) => res.data),
+
+  addChannel: (channelUsername: string, postPrice?: string | null): Promise<UserChannel> =>
+    api.post('/users/me/channels', { channelUsername, postPrice: postPrice || undefined }).then((res) => res.data),
+
+  deleteChannel: (channelId: string): Promise<{ ok: boolean }> =>
+    api.delete(`/users/me/channels/${channelId}`).then((res) => res.data),
+
+  updateChannel: (channelId: string, dto: { postPrice?: string | null; adTimeHours?: number }): Promise<UserChannel> =>
+    api.patch(`/users/me/channels/${channelId}`, dto).then((res) => res.data),
+
+  refreshChannelStats: (channelId: string): Promise<UserChannel> =>
+    api.post(`/users/me/channels/${channelId}/refresh-stats`).then((res) => res.data),
+
+  getMyPosts: (limit?: number, offset?: number): Promise<PostsResponse> =>
+    api.get<PostsResponse>('/users/me/posts', { params: { limit, offset } }).then((res) => res.data),
+
+  getPost: (postId: string): Promise<Post> =>
+    api.get(`/users/me/posts/${postId}`).then((res) => res.data),
+
+  updatePost: (postId: string, dto: { scheduledPublishAt?: string | null }): Promise<Post> =>
+    api.patch(`/users/me/posts/${postId}`, dto).then((res) => res.data),
+
+  deletePost: (postId: string): Promise<{ ok: boolean }> =>
+    api.delete(`/users/me/posts/${postId}`).then((res) => res.data),
+
+  getAvailableChannels: (limit?: number, offset?: number): Promise<AvailableChannelsResponse> =>
+    api.get('/users/me/channels/available', { params: { limit, offset } }).then((res) => res.data),
 };
 
 export const networksApi = {

@@ -1,0 +1,292 @@
+npm error Missing script: "start"
+npm error
+npm error Did you mean one of these?
+npm error   npm star # Mark your favorite packages
+npm error   npm stars # View packages marked as favorites
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-02-02T01_09_12_876Z-debug-0.log
+
+> telegad-frontend@0.1.0 dev
+> vite
+
+
+  VITE v5.4.21  ready in 595 ms
+
+  ➜  Local:   http://localhost:5471/
+  ➜  Network: http://104.223.121.175:5471/
+  ➜  Network: http://172.16.0.1:5471/
+  ➜  Network: http://10.8.0.1:5471/
+  ➜  Network: http://172.23.0.1:5471/
+  ➜  press h + enter to show help
+1:09:37 AM [vite] Pre-transform error: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx: Expected corresponding JSX closing tag for <div>. (420:22)
+
+  418 |                           </div>
+  419 |                         )}
+> 420 |                       </button>
+      |                       ^
+  421 |                     );
+  422 |                   })}
+  423 |                   <button
+1:09:38 AM [vite] Internal server error: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx: Expected corresponding JSX closing tag for <div>. (420:22)
+
+  418 |                           </div>
+  419 |                         )}
+> 420 |                       </button>
+      |                       ^
+  421 |                     );
+  422 |                   })}
+  423 |                   <button
+  Plugin: vite:react-babel
+  File: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx:420:22
+  418|                            </div>
+  419|                          )}
+  420|                        </button>
+     |                        ^
+  421|                      );
+  422|                    })}
+      at constructor (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:365:19)
+      at TypeScriptParserMixin.raise (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:6599:19)
+      at TypeScriptParserMixin.jsxParseElementAt (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4727:16)
+      at TypeScriptParserMixin.jsxParseElement (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4749:17)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4759:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9775:39
+      at TypeScriptParserMixin.tryParse (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:6907:20)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9775:18)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10800:39
+      at TypeScriptParserMixin.allowInAnd (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10800:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11675:28)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9786:20)
+      at TypeScriptParserMixin.parseExpressionBase (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10784:23)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10780:39
+      at TypeScriptParserMixin.allowInAnd (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12421:16)
+      at TypeScriptParserMixin.parseExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10780:17)
+      at TypeScriptParserMixin.parseReturnStatement (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13142:28)
+      at TypeScriptParserMixin.parseStatementContent (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12798:21)
+      at TypeScriptParserMixin.parseStatementContent (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9508:18)
+      at TypeScriptParserMixin.parseStatementLike (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12767:17)
+      at TypeScriptParserMixin.parseStatementListItem (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12747:17)
+      at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13316:61)
+      at TypeScriptParserMixin.parseBlockBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13309:10)
+      at TypeScriptParserMixin.parseBlock (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13297:10)
+      at TypeScriptParserMixin.parseFunctionBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12100:24)
+      at TypeScriptParserMixin.parseArrowExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12075:10)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11687:12)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+1:10:32 AM [vite] Pre-transform error: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx: Expected corresponding JSX closing tag for <button>. (564:22)
+
+  562 |                           </p>
+  563 |                         </div>
+> 564 |                       </li>
+      |                       ^
+  565 |                     );
+  566 |                   })}
+  567 |                 </ul>
+1:10:33 AM [vite] Internal server error: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx: Expected corresponding JSX closing tag for <button>. (564:22)
+
+  562 |                           </p>
+  563 |                         </div>
+> 564 |                       </li>
+      |                       ^
+  565 |                     );
+  566 |                   })}
+  567 |                 </ul>
+  Plugin: vite:react-babel
+  File: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx:564:22
+  562|                            </p>
+  563|                          </div>
+  564|                        </li>
+     |                        ^
+  565|                      );
+  566|                    })}
+      at constructor (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:365:19)
+      at TypeScriptParserMixin.raise (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:6599:19)
+      at TypeScriptParserMixin.jsxParseElementAt (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4727:16)
+      at TypeScriptParserMixin.jsxParseElementAt (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4698:32)
+      at TypeScriptParserMixin.jsxParseElement (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4749:17)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4759:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9775:39
+      at TypeScriptParserMixin.tryParse (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:6907:20)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9775:18)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10800:39
+      at TypeScriptParserMixin.allowInAnd (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10800:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11675:28)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9786:20)
+      at TypeScriptParserMixin.parseExpressionBase (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10784:23)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10780:39
+      at TypeScriptParserMixin.allowInAnd (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12421:16)
+      at TypeScriptParserMixin.parseExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10780:17)
+      at TypeScriptParserMixin.parseReturnStatement (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13142:28)
+      at TypeScriptParserMixin.parseStatementContent (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12798:21)
+      at TypeScriptParserMixin.parseStatementContent (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9508:18)
+      at TypeScriptParserMixin.parseStatementLike (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12767:17)
+      at TypeScriptParserMixin.parseStatementListItem (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12747:17)
+      at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13316:61)
+      at TypeScriptParserMixin.parseBlockBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13309:10)
+      at TypeScriptParserMixin.parseBlock (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13297:10)
+      at TypeScriptParserMixin.parseFunctionBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12100:24)
+      at TypeScriptParserMixin.parseArrowExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12075:10)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11687:12)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+
+> telegad-frontend@0.1.0 dev
+> vite
+
+
+  VITE v5.4.21  ready in 645 ms
+
+  ➜  Local:   http://localhost:5471/
+  ➜  Network: http://104.223.121.175:5471/
+  ➜  Network: http://172.16.0.1:5471/
+  ➜  Network: http://10.8.0.1:5471/
+  ➜  Network: http://172.23.0.1:5471/
+  ➜  press h + enter to show help
+1:10:48 AM [vite] Pre-transform error: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx: Expected corresponding JSX closing tag for <button>. (564:22)
+
+  562 |                           </p>
+  563 |                         </div>
+> 564 |                       </li>
+      |                       ^
+  565 |                     );
+  566 |                   })}
+  567 |                 </ul>
+1:10:49 AM [vite] Internal server error: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx: Expected corresponding JSX closing tag for <button>. (564:22)
+
+  562 |                           </p>
+  563 |                         </div>
+> 564 |                       </li>
+      |                       ^
+  565 |                     );
+  566 |                   })}
+  567 |                 </ul>
+  Plugin: vite:react-babel
+  File: /root/sepehr/telegad/telegad-back/frontend/src/App.tsx:564:22
+  562|                            </p>
+  563|                          </div>
+  564|                        </li>
+     |                        ^
+  565|                      );
+  566|                    })}
+      at constructor (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:365:19)
+      at TypeScriptParserMixin.raise (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:6599:19)
+      at TypeScriptParserMixin.jsxParseElementAt (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4727:16)
+      at TypeScriptParserMixin.jsxParseElementAt (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4698:32)
+      at TypeScriptParserMixin.jsxParseElement (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4749:17)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4759:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9775:39
+      at TypeScriptParserMixin.tryParse (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:6907:20)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9775:18)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10800:39
+      at TypeScriptParserMixin.allowInAnd (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10800:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11675:28)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9786:20)
+      at TypeScriptParserMixin.parseExpressionBase (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10784:23)
+      at /root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10780:39
+      at TypeScriptParserMixin.allowInAnd (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12421:16)
+      at TypeScriptParserMixin.parseExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:10780:17)
+      at TypeScriptParserMixin.parseReturnStatement (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13142:28)
+      at TypeScriptParserMixin.parseStatementContent (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12798:21)
+      at TypeScriptParserMixin.parseStatementContent (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:9508:18)
+      at TypeScriptParserMixin.parseStatementLike (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12767:17)
+      at TypeScriptParserMixin.parseStatementListItem (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12747:17)
+      at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13316:61)
+      at TypeScriptParserMixin.parseBlockBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13309:10)
+      at TypeScriptParserMixin.parseBlock (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:13297:10)
+      at TypeScriptParserMixin.parseFunctionBody (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12100:24)
+      at TypeScriptParserMixin.parseArrowExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:12075:10)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11687:12)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/root/sepehr/telegad/telegad-back/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+
+> telegad-frontend@0.1.0 dev
+> vite
+
+
+  VITE v5.4.21  ready in 778 ms
+
+  ➜  Local:   http://localhost:5471/
+  ➜  Network: http://104.223.121.175:5471/
+  ➜  Network: http://172.16.0.1:5471/
+  ➜  Network: http://10.8.0.1:5471/
+  ➜  Network: http://172.23.0.1:5471/
+  ➜  press h + enter to show help
+1:12:14 AM [vite] hmr update /src/App.tsx, /src/index.css
+1:12:14 AM [vite] hmr update /src/App.tsx, /src/index.css
+1:12:20 AM [vite] hmr update /src/App.tsx, /src/index.css
+
+> telegad-frontend@0.1.0 dev
+> vite
+
+
+  VITE v5.4.21  ready in 611 ms
+
+  ➜  Local:   http://localhost:5471/
+  ➜  Network: http://104.223.121.175:5471/
+  ➜  Network: http://172.16.0.1:5471/
+  ➜  Network: http://10.8.0.1:5471/
+  ➜  Network: http://172.23.0.1:5471/
+  ➜  press h + enter to show help

@@ -6,6 +6,7 @@ import { NetworksModule } from './networks/networks.module';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { WithdrawModule } from './withdraw/withdraw.module';
+import { PostModule } from './post/post.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { WithdrawModule } from './withdraw/withdraw.module';
     }),
     UserModule,
     AuthModule,
+    PostModule,
   ],
 })
 export class AppModule {}
