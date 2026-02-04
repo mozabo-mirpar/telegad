@@ -2,6 +2,8 @@
 
 A **Telegram Mini App** that connects **channel owners** and **advertisers** for sponsored posts. Advertisers deposit USDT (via EVM/Depositron), request ads on channels, and channel owners approve and get paid. Funds are held in escrow until the ad is posted and verified.
 
+**Repo:** [github.com/mozabo-mirpar/telegad](https://github.com/mozabo-mirpar/telegad) · **Demo bot:** [@telegad_manager_bot](https://t.me/telegad_manager_bot)
+
 ---
 
 ## What It Does
@@ -64,6 +66,15 @@ The app uses **Telegram initData** for authentication, **Depositron** for EVM de
 - **Withdraws**: Hot wallet (e.g. Base) + Pluton for quotes/bridge
 - **Bot/Posting**: Separate telegbot service (Telegram API) for posting and channel checks
 
+### Architecture (microservices)
+
+- **telegbot** — Handles Telegram webhook and holds a Telegram session; receives posts from users, posts ads to channels, and reads channel messages for verification. Called by telegad-back.
+- **telegad-back** — NestJS API: auth, users, channels, posts, ad requests, balance, deposits (Depositron client), withdraws (hot wallet + Pluton), cron jobs for ad posting and payment verification.
+- **telegad-front** — Vite + React Mini App (Home, Profile; balance details, funds, posts, channels, ad requests). Served as the bot’s Mini App URL.
+- **Depositron** — Separate project (our invention): per-user EVM deposit addresses, detection, and gas-optimized collection into a hot wallet (EIP‑7702 + Pluton). Used by telegad-back for deposits; code is not in this repo but see [depositron.md](./depositron.md). Future: TON, Solana, BTC, Tron.
+
+Key decisions: simplicity first without sacrificing security (initData auth, escrow reserves, post-verification before payout). Future: TON hot wallet, then full decentralization (TON oracles if sufficient; otherwise Eigen Layer or Chainlink).
+
 ---
 
 ## Project Structure
@@ -115,6 +126,14 @@ telegad-back/
 - **Decentralization** — In the forward season we will decentralize custody and execution:
   - **If TON oracles mature** and meet the specifications we have outlined, the full flow (escrow, verification, payouts) will be handled **completely on-chain on TON**.
   - **If TON oracles do not** provide what we need in time, decentralization will use **Eigen Layer** or **Chainlink** (or both) for attestations and execution, with the same goal of moving logic on-chain and reducing reliance on a single hot wallet.
+
+**Known limitations:** TON does not yet have oracles that fit our use case in a simple way; we may rely on Eigen Layer (or Chainlink) for the decentralization path. Depositron will support EVM and TON (Solana, BTC, Tron in progress) so users can interact with multiple networks from one flow.
+
+---
+
+## AI-assisted development
+
+Rough share of code written or shaped by AI (vibe coding / assistants): **frontend ~95%**; **telegbot and telegad-back ~50%** (time constraints); **Depositron ~10%** (mainly readme/docs — EIP‑7702 and core logic were implemented by hand because LLMs did not handle it correctly). See [setup.md](./setup.md) and [depositron.md](./depositron.md) for run and design details.
 
 ---
 
