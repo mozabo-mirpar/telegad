@@ -95,7 +95,8 @@ telegad-back/
 │       └── services/api.ts
 ├── README.md         # This file
 ├── setup.md          # Setup and run instructions
-└── PROJECT_PLAN.md  # Roadmap and phases
+├── depositron.md     # Depositron API and design (our invention)
+└── PROJECT_PLAN.md   # Roadmap and phases
 ```
 
 ---
@@ -103,7 +104,17 @@ telegad-back/
 ## Documentation
 
 - **[setup.md](./setup.md)** — Prerequisites, environment variables, how to run the backend and frontend, and how to run the app as a Telegram Mini App.
+- **[depositron.md](./depositron.md)** — Depositron: design, API (deposit addresses, wallet status), and why escrow ads are a great fit for testing it.
 - **[PROJECT_PLAN.md](./PROJECT_PLAN.md)** — Roadmap, phases, and design decisions.
+
+---
+
+## Future work
+
+- **TON support** — TON will be supported on both **Pluton** and **Depositron**. All current operations (deposits, withdraws, escrow, payouts) will be available on TON with a hot-wallet flow analogous to today’s EVM setup.
+- **Decentralization** — In the forward season we will decentralize custody and execution:
+  - **If TON oracles mature** and meet the specifications we have outlined, the full flow (escrow, verification, payouts) will be handled **completely on-chain on TON**.
+  - **If TON oracles do not** provide what we need in time, decentralization will use **Eigen Layer** or **Chainlink** (or both) for attestations and execution, with the same goal of moving logic on-chain and reducing reliance on a single hot wallet.
 
 ---
 
