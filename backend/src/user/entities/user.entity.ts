@@ -30,6 +30,18 @@ export class User extends BaseEntity {
   @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
   totalWithdrawn: string | null;
 
+  /** Sum of channel post prices for ad requests in status selection (reserved, not yet approved/posted). */
+  @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
+  totalReserved: string | null;
+
+  /** Sum spent on posted ads (not yet paid to channel owners). Deducted from available until job confirms and pays channel owner. */
+  @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
+  totalSpentOnAds: string | null;
+
+  /** Sum received from ads posted on this user's channels (income from totalAddsPayment). */
+  @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
+  totalAddsPayment: string | null;
+
   get domain(): string {
     return 'user';
   }

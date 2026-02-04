@@ -51,11 +51,14 @@ export class WithdrawService implements OnModuleInit {
     return BigInt(Math.floor(Number(sum)));
   }
 
+  /** Available = totalDeposited - totalWithdrawn - totalReserved - totalSpentOnAds - pending withdraws. */
   async getAvailableBalance(user: User): Promise<bigint> {
     const deposited = BigInt(user.totalDeposited ?? '0');
     const withdrawn = BigInt(user.totalWithdrawn ?? '0');
+    const reserved = BigInt(user.totalReserved ?? '0');
+    const spentOnAds = BigInt(user.totalSpentOnAds ?? '0');
     const pending = await this.getPendingWithdrawSum(user.id);
-    const available = deposited - withdrawn - pending;
+    const available = deposited - withdrawn - reserved - spentOnAds - pending;
     return available < 0n ? 0n : available;
   }
 

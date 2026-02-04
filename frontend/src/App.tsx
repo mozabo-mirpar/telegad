@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { userApi } from './services/api';
-import type { User, Withdraw, UserChannel, Post } from './types';
+import type { User, Withdraw, UserChannel, Post, AdRequest } from './types';
+import { postPriceToDisplay } from './utils/usdt';
 
 const DepositModal = React.lazy(() => import('./DepositModal'));
 const WithdrawModal = React.lazy(() => import('./WithdrawModal'));
@@ -101,6 +102,10 @@ function App() {
   const [allPostsLoading, setAllPostsLoading] = useState(false);
   const [allPostsOffset, setAllPostsOffset] = useState(0);
   const [hasMorePosts, setHasMorePosts] = useState(true);
+  const [incomingAdRequests, setIncomingAdRequests] = useState<AdRequest[]>([]);
+  const [incomingAdRequestsLoading, setIncomingAdRequestsLoading] = useState(false);
+  const [myAdRequests, setMyAdRequests] = useState<AdRequest[]>([]);
+  const [myAdRequestsLoading, setMyAdRequestsLoading] = useState(false);
 
   const loadUser = useCallback((initData: string) => {
     return userApi
@@ -211,22 +216,49 @@ function App() {
     loadAllPosts(allPostsOffset);
   }, [loadAllPosts, allPostsOffset]);
 
+  const loadIncomingAdRequests = useCallback(() => {
+    setIncomingAdRequestsLoading(true);
+    userApi
+      .getIncomingAdRequests()
+      .then(setIncomingAdRequests)
+      .catch(() => setIncomingAdRequests([]))
+      .finally(() => setIncomingAdRequestsLoading(false));
+  }, []);
+
+  const loadMyAdRequests = useCallback(() => {
+    setMyAdRequestsLoading(true);
+    userApi
+      .getMyAdRequests()
+      .then(setMyAdRequests)
+      .catch(() => setMyAdRequests([]))
+      .finally(() => setMyAdRequestsLoading(false));
+  }, []);
+
   useEffect(() => {
     if (tab === 'funds') loadWithdraws();
     if (tab === 'profile') loadChannels();
-    if (tab === 'home') loadHomePosts();
+    if (tab === 'home') {
+      loadHomePosts();
+      loadIncomingAdRequests();
+      loadMyAdRequests();
+    }
     if (tab === 'posts') {
       setAllPostsOffset(0);
       setHasMorePosts(true);
       loadAllPosts(0);
     }
-  }, [tab, loadWithdraws, loadChannels, loadHomePosts, loadAllPosts]);
+  }, [tab, loadWithdraws, loadChannels, loadHomePosts, loadAllPosts, loadIncomingAdRequests, loadMyAdRequests]);
 
   const balanceFormatted = user ? formatBalance(user.totalDeposited, 6) : '0.00';
   const withdrawnFormatted = user ? formatBalance(user.totalWithdrawn ?? '0', 6) : '0.00';
+  const reservedFormatted = user ? formatBalance(user.totalReserved ?? '0', 6) : '0.00';
   const accountBalance =
     user
-      ? (BigInt(user.totalDeposited ?? '0') - BigInt(user.totalWithdrawn ?? '0')).toString()
+      ? (
+          BigInt(user.totalDeposited ?? '0') -
+          BigInt(user.totalWithdrawn ?? '0') -
+          BigInt(user.totalReserved ?? '0')
+        ).toString()
       : '0';
   const accountBalanceFormatted = user ? formatBalance(accountBalance, 6) : '0.00';
 
@@ -245,6 +277,11 @@ function App() {
     loadChannels();
     setEditingChannel(null);
   }, [loadChannels]);
+
+  const refreshUser = useCallback(() => {
+    const initData = localStorage.getItem('telegram_init_data');
+    if (initData) loadUser(initData);
+  }, [loadUser]);
 
   const handleDeleteChannel = useCallback(
     async (channelId: string) => {
@@ -392,9 +429,14 @@ function App() {
                     const fileId = getPostPhotoFileId(post.content);
                     const imgSrc = TELEGBOT_URL && fileId ? `${TELEGBOT_URL}/file/${fileId}` : null;
                     return (
-                      <div
+                      <button
                         key={post.id}
-                        className="relative flex shrink-0 w-28 h-28 rounded-2xl overflow-hidden bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 shadow-sm"
+                        type="button"
+                        onClick={() => {
+                          setTab('posts');
+                          setSelectedPost(post);
+                        }}
+                        className="relative flex shrink-0 w-28 h-28 rounded-2xl overflow-hidden bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 shadow-sm text-left"
                       >
                         {imgSrc ? (
                           <>
@@ -418,7 +460,7 @@ function App() {
                             </p>
                           </div>
                         )}
-                      </div>
+                      </button>
                     );
                   })}
                   <button
@@ -440,6 +482,132 @@ function App() {
                     </span>
                   </button>
                 </div>
+              )}
+            </div>
+
+            {/* Requests for your channels (channel owner) – selection (approve/disapprove) and approved (cancel) */}
+            <div className="mt-4">
+              <h2 className="mb-2 text-sm font-medium text-[var(--tg-theme-hint-color)]">Requests for your channels</h2>
+              {incomingAdRequestsLoading && incomingAdRequests.length === 0 ? (
+                <p className="py-3 text-center text-xs text-[var(--tg-theme-hint-color)]">Loading…</p>
+              ) : incomingAdRequests.filter((r) => r.status === 'selection' || r.status === 'approved').length === 0 ? (
+                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-4 text-center text-xs text-[var(--tg-theme-hint-color)]">
+                  No requests yet.
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {incomingAdRequests
+                    .filter((r) => r.status === 'selection' || r.status === 'approved')
+                    .map((req) => (
+                      <li
+                        key={req.id}
+                        className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 p-3"
+                      >
+                        <p className="text-xs text-[var(--tg-theme-hint-color)]">
+                          {new Date(req.createdAt).toLocaleString()} · {req.channel?.channelName || req.channel?.channelUsername || 'Channel'}
+                          {req.status === 'approved' && req.post?.scheduledPublishAt && (
+                            <> · Scheduled: {new Date(req.post.scheduledPublishAt).toLocaleString()}</>
+                          )}
+                        </p>
+                        <p className="mt-1 text-sm text-[var(--tg-theme-text-color)] line-clamp-2">
+                          {req.post?.content && getPostPreview(req.post.content as Record<string, unknown>)}
+                        </p>
+                        {req.status === 'selection' && (
+                          <div className="mt-2 flex gap-2">
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  await userApi.approveAdRequest(req.id);
+                                  loadIncomingAdRequests();
+                                } catch {
+                                  // could show toast
+                                }
+                              }}
+                              className="rounded-lg bg-green-600 px-3 py-1.5 text-xs text-white"
+                            >
+                              Approve
+                            </button>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  await userApi.disapproveAdRequest(req.id);
+                                  loadIncomingAdRequests();
+                                } catch {
+                                  // could show toast
+                                }
+                              }}
+                              className="rounded-lg border border-red-500/50 px-3 py-1.5 text-xs text-red-500"
+                            >
+                              Disapprove
+                            </button>
+                          </div>
+                        )}
+                        {req.status === 'approved' && (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                await userApi.cancelAdRequest(req.id);
+                                loadIncomingAdRequests();
+                              } catch {
+                                // could show toast
+                              }
+                            }}
+                            className="mt-2 rounded-lg border border-amber-500/50 px-3 py-1.5 text-xs text-amber-600 dark:text-amber-400"
+                          >
+                            Cancel advertisement
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Your requests (sent) */}
+            <div className="mt-4">
+              <h2 className="mb-2 text-sm font-medium text-[var(--tg-theme-hint-color)]">Your requests</h2>
+              {myAdRequestsLoading && myAdRequests.length === 0 ? (
+                <p className="py-3 text-center text-xs text-[var(--tg-theme-hint-color)]">Loading…</p>
+              ) : myAdRequests.length === 0 ? (
+                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-4 text-center text-xs text-[var(--tg-theme-hint-color)]">
+                  No requests sent yet.
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {myAdRequests.map((req) => (
+                    <li
+                      key={req.id}
+                      className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 p-3"
+                    >
+                      <p className="text-xs text-[var(--tg-theme-hint-color)]">
+                        {new Date(req.createdAt).toLocaleString()} · {req.channel?.channelName || req.channel?.channelUsername || 'Channel'} · {req.status}
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--tg-theme-text-color)] line-clamp-2">
+                        {req.post?.content && getPostPreview(req.post.content as Record<string, unknown>)}
+                      </p>
+                      {req.status === 'selection' && (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await userApi.deleteAdRequest(req.id);
+                              refreshUser();
+                              loadMyAdRequests();
+                            } catch {
+                              // could show toast
+                            }
+                          }}
+                          className="mt-2 rounded-lg border border-red-500/50 px-3 py-1.5 text-xs text-red-500"
+                        >
+                          Delete request
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           </>
@@ -516,8 +684,28 @@ function App() {
 
         {tab === 'posts' && (
           <div className="space-y-4">
-            <h1 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">All posts</h1>
-            {allPostsLoading && allPosts.length === 0 ? (
+            {selectedPost ? (
+              <Suspense fallback={<p className="text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>}>
+                <PostDetailModal
+                  post={selectedPost}
+                  asPage
+                  onBack={() => setSelectedPost(null)}
+                  onSuccess={() => {
+                    setSelectedPost(null);
+                    loadHomePosts();
+                    setAllPostsOffset(0);
+                    loadAllPosts(0);
+                  }}
+                  onReserved={() => {
+                    refreshUser();
+                    loadMyAdRequests();
+                  }}
+                />
+              </Suspense>
+            ) : (
+              <>
+                <h1 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">All posts</h1>
+                {allPostsLoading && allPosts.length === 0 ? (
               <p className="py-8 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
             ) : allPosts.length === 0 ? (
               <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-8 text-center text-sm text-[var(--tg-theme-hint-color)]">
@@ -579,12 +767,14 @@ function App() {
                 )}
               </>
             )}
+              </>
+            )}
           </div>
         )}
 
         {tab === 'profile' && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
+            {/* <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
               <p className="text-xs text-[var(--tg-theme-hint-color)]">Name</p>
               <p className="text-[var(--tg-theme-text-color)] font-medium">{formatName(user!)}</p>
             </div>
@@ -593,11 +783,14 @@ function App() {
               <p className="text-[var(--tg-theme-text-color)] font-medium">
                 {user!.telegramUsername ? `@${user!.telegramUsername}` : '—'}
               </p>
-            </div>
+            </div> */}
             <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
               <p className="text-xs text-[var(--tg-theme-hint-color)]">Account balance</p>
               <p className="text-lg font-semibold text-[var(--tg-theme-text-color)]">{accountBalanceFormatted} USDT</p>
-              <p className="text-xs text-[var(--tg-theme-hint-color)]">Total in minus total out</p>
+              <p className="text-xs text-[var(--tg-theme-hint-color)]">Deposited − Withdrawn − Reserved</p>
+              {(user?.totalReserved ?? '0') !== '0' && (
+                <p className="mt-1 text-xs text-[var(--tg-theme-hint-color)]">Reserved: {reservedFormatted} USDT</p>
+              )}
             </div>
 
             <div>
@@ -633,7 +826,7 @@ function App() {
                               <span>{c.subscriberCount.toLocaleString()} subscribers</span>
                             )}
                             {c.postPrice != null && c.postPrice !== '' && (
-                              <span>Post: {c.postPrice}</span>
+                              <span>Post: {postPriceToDisplay(c.postPrice)} USDT</span>
                             )}
                           </div>
                         </div>
@@ -659,16 +852,6 @@ function App() {
                   ))}
                 </ul>
               )}
-            </div>
-
-            <div className="rounded-xl border border-[var(--tg-theme-hint-color)]/20 bg-[var(--tg-theme-secondary-bg-color)] p-4">
-              <h2 className="mb-2 text-sm font-medium text-[var(--tg-theme-hint-color)]">Channel analytics</h2>
-              <p className="text-xs text-[var(--tg-theme-hint-color)]">
-                Verified channel stats from Telegram (subscribers, average views/reach, language charts, Telegram Premium stats) are not available via the current Telegram Bot API. When you add or edit a channel, we fetch and cache the public subscriber count only. Full analytics would require Telegram&apos;s channel analytics (e.g. for channel owners in the Telegram app).
-              </p>
-              <p className="mt-2 text-xs italic text-[var(--tg-theme-hint-color)]">
-                Subscriber count is shown above per channel and can be refreshed with &quot;Refresh subscriber count&quot; in Edit channel.
-              </p>
             </div>
           </div>
         )}
@@ -724,21 +907,6 @@ function App() {
         </Suspense>
       )}
 
-      {selectedPost && (
-        <Suspense fallback={<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"><p className="text-[var(--tg-theme-text-color)]">Loading…</p></div>}>
-          <PostDetailModal
-            open={!!selectedPost}
-            onClose={() => setSelectedPost(null)}
-            post={selectedPost}
-            onSuccess={() => {
-              setSelectedPost(null);
-              loadHomePosts();
-              setAllPostsOffset(0);
-              loadAllPosts(0);
-            }}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

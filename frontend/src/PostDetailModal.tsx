@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { userApi } from './services/api';
 import type { Post, UserChannel } from './types';
+import ChannelDetailModal from './ChannelDetailModal';
+import { postPriceToDisplay } from './utils/usdt';
 
 const TELEGBOT_URL = import.meta.env.VITE_TELEGBOT_URL ?? '';
 
@@ -25,13 +27,18 @@ function formatAdTimeHours(h: number): string {
 }
 
 interface Props {
-  open: boolean;
-  onClose: () => void;
+  open?: boolean;
+  onClose?: () => void;
   post: Post | null;
   onSuccess: () => void;
+  /** When true, render as full page with Back button (no modal overlay). */
+  asPage?: boolean;
+  onBack?: () => void;
+  /** Called after user reserves a channel (e.g. to refresh user balance and my requests). */
+  onReserved?: () => void;
 }
 
-export default function PostDetailModal({ open, onClose, post, onSuccess }: Props) {
+export default function PostDetailModal({ open = true, onClose, post, onSuccess, asPage, onBack, onReserved }: Props) {
   const [fullPost, setFullPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -42,6 +49,7 @@ export default function PostDetailModal({ open, onClose, post, onSuccess }: Prop
   const [channelsTotal, setChannelsTotal] = useState(0);
   const [channelsLoading, setChannelsLoading] = useState(false);
   const [channelsOffset, setChannelsOffset] = useState(0);
+  const [selectedChannelId, setSelectedChannelId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const setPublishFromPost = useCallback((p: Post) => {
@@ -95,12 +103,12 @@ export default function PostDetailModal({ open, onClose, post, onSuccess }: Prop
   }, []);
 
   useEffect(() => {
-    if (open && post) {
+    if ((open || asPage) && post) {
       loadPost();
       setChannelsOffset(0);
       loadChannels(0);
     }
-  }, [open, post?.id, loadPost, loadChannels]);
+  }, [open, asPage, post?.id, loadPost, loadChannels]);
 
   const handleDelete = async () => {
     if (!post) return;
@@ -138,30 +146,41 @@ export default function PostDetailModal({ open, onClose, post, onSuccess }: Prop
 
   const hasMoreChannels = channelsOffset < channelsTotal;
 
-  if (!open) return null;
+  if (!asPage && !open) return null;
 
   const content = fullPost?.content ?? post?.content ?? {};
   const fileId = getPostPhotoFileId(content);
   const imgSrc = TELEGBOT_URL && fileId ? `${TELEGBOT_URL}/file/${fileId}` : null;
   const preview = getPostPreview(content);
 
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto"
-      style={{ paddingTop: 'var(--safe-area-inset-top)', paddingBottom: 'var(--safe-area-inset-bottom)' }}
-    >
+  const header = (
+    <div className="flex items-center justify-between border-b border-[var(--tg-theme-hint-color)]/20 px-4 py-3">
+      <h2 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">Post</h2>
+      {asPage && onBack ? (
+        <button
+          type="button"
+          onClick={onBack}
+          className="rounded-lg px-3 py-1.5 text-sm text-[var(--tg-theme-button-color)] hover:bg-[var(--tg-theme-secondary-bg-color)]"
+        >
+          ← Back
+        </button>
+      ) : onClose ? (
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded-full p-2 text-[var(--tg-theme-hint-color)] hover:bg-[var(--tg-theme-secondary-bg-color)]"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+      ) : null}
+    </div>
+  );
+
+  const mainContent = (
+    <>
       <div className="w-full max-w-md my-4 overflow-hidden rounded-2xl bg-[var(--tg-theme-bg-color)] shadow-xl">
-        <div className="flex items-center justify-between border-b border-[var(--tg-theme-hint-color)]/20 px-4 py-3">
-          <h2 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">Post</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-full p-2 text-[var(--tg-theme-hint-color)] hover:bg-[var(--tg-theme-secondary-bg-color)]"
-            aria-label="Close"
-          >
-            ✕
-          </button>
-        </div>
+        {header}
 
         <div className="p-4 space-y-4 max-h-[70vh] overflow-y-auto">
           {loading ? (
@@ -250,30 +269,33 @@ export default function PostDetailModal({ open, onClose, post, onSuccess }: Prop
                           ? `${TELEGBOT_URL}/file/${ch.channelPhotoFileId}`
                           : null;
                       return (
-                        <li
-                          key={ch.id}
-                          className="flex items-center gap-3 rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-2 border border-[var(--tg-theme-hint-color)]/15"
-                        >
-                          <div className="shrink-0 w-10 h-10 rounded-lg overflow-hidden bg-[var(--tg-theme-hint-color)]/10">
-                            {chPhotoSrc ? (
-                              <img src={chPhotoSrc} alt="" className="w-full h-full object-cover" />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-[var(--tg-theme-hint-color)] text-lg">
-                                #
-                              </div>
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-[var(--tg-theme-text-color)] truncate">
-                              {ch.channelName || ch.channelUsername}
-                            </p>
-                            <p className="text-xs text-[var(--tg-theme-hint-color)]">
-                              {ch.subscriberCount != null
-                                ? `${ch.subscriberCount.toLocaleString()} subscribers`
-                                : '—'}{' '}
-                              · {ch.postPrice ?? '—'} · {formatAdTimeHours(ch.adTimeHours ?? 24)}
-                            </p>
-                          </div>
+                        <li key={ch.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedChannelId(ch.id)}
+                            className="w-full flex items-center gap-3 rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-2 border border-[var(--tg-theme-hint-color)]/15 text-left hover:border-[var(--tg-theme-hint-color)]/30"
+                          >
+                            <div className="shrink-0 w-10 h-10 rounded-lg overflow-hidden bg-[var(--tg-theme-hint-color)]/10">
+                              {chPhotoSrc ? (
+                                <img src={chPhotoSrc} alt="" className="w-full h-full object-cover" />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-[var(--tg-theme-hint-color)] text-lg">
+                                  #
+                                </div>
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-medium text-[var(--tg-theme-text-color)] truncate">
+                                {ch.channelName || ch.channelUsername}
+                              </p>
+                              <p className="text-xs text-[var(--tg-theme-hint-color)]">
+                                {ch.subscriberCount != null
+                                  ? `${ch.subscriberCount.toLocaleString()} subscribers`
+                                  : '—'}{' '}
+                                · {postPriceToDisplay(ch.postPrice) || '—'}{postPriceToDisplay(ch.postPrice) ? ' USDT' : ''} · {formatAdTimeHours(ch.adTimeHours ?? 24)}
+                              </p>
+                            </div>
+                          </button>
                         </li>
                       );
                     })}
@@ -290,10 +312,33 @@ export default function PostDetailModal({ open, onClose, post, onSuccess }: Prop
                   </button>
                 )}
               </div>
+
+              <ChannelDetailModal
+                open={!!selectedChannelId}
+                onClose={() => setSelectedChannelId(null)}
+                channelId={selectedChannelId}
+                postId={post?.id ?? null}
+                onReserved={() => {
+                  setSelectedChannelId(null);
+                  onReserved?.();
+                }}
+              />
             </>
           )}
         </div>
       </div>
+    </>
+  );
+
+  if (asPage) {
+    return <div className="space-y-4">{mainContent}</div>;
+  }
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto"
+      style={{ paddingTop: 'var(--safe-area-inset-top)', paddingBottom: 'var(--safe-area-inset-bottom)' }}
+    >
+      {mainContent}
     </div>
   );
 }

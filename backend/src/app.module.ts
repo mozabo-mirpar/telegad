@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { DepositronModule } from './depositron/depositron.module';
 import { NetworksModule } from './networks/networks.module';
 import { UserModule } from './user/user.module';
@@ -11,6 +12,7 @@ import { PostModule } from './post/post.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot(),
     DepositronModule,
     NetworksModule,
     WithdrawModule,

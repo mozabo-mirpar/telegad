@@ -10,6 +10,7 @@ export interface User {
   depositWalletId: string | null;
   totalDeposited: string;
   totalWithdrawn: string;
+  totalReserved: string;
   createdAt: string;
   updatedAt: string | null;
   isActive: boolean;
@@ -101,4 +102,23 @@ export interface AvailableChannelsResponse {
 export interface PostsResponse {
   posts: Post[];
   total: number;
+}
+
+export type AdRequestStatus =
+  | 'selection'
+  | 'approved'
+  | 'posted'
+  | 'post_approved'
+  | 'post_failed'
+  | 'approve_failed';
+
+export interface AdRequest {
+  id: string;
+  channelId: string;
+  postId: string;
+  status: AdRequestStatus;
+  createdAt: string;
+  updatedAt: string | null;
+  channel?: UserChannel;
+  post?: Post;
 }

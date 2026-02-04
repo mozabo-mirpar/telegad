@@ -30,7 +30,7 @@ export class UserService {
 
   async update(
     id: string,
-    updateData: Partial<Pick<User, 'telegramUsername' | 'firstName' | 'lastName' | 'photoUrl' | 'evmAddress' | 'depositWalletId' | 'totalDeposited' | 'totalWithdrawn'>>,
+    updateData: Partial<Pick<User, 'telegramUsername' | 'firstName' | 'lastName' | 'photoUrl' | 'evmAddress' | 'depositWalletId' | 'totalDeposited' | 'totalWithdrawn' | 'totalReserved' | 'totalSpentOnAds' | 'totalAddsPayment'>>,
   ): Promise<User> {
     await this.userRepository.update(id, updateData);
     return this.findOne(id) as Promise<User>;

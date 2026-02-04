@@ -1,9 +1,13 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserChannel } from './entities/user-channel.entity';
 import { TelegbotService } from '../telegbot/telegbot.service';
 import { User } from '../user/entities/user.entity';
+import { AdRequestService } from '../ad-request/ad-request.service';
+
+/** Only refresh channel stats (subscribers, name) if last fetch was older than this. */
+const CHANNEL_STATS_REFRESH_THRESHOLD_MS = 10 * 60 * 1000; // 10 minutes
 
 @Injectable()
 export class UserChannelService {
@@ -11,6 +15,7 @@ export class UserChannelService {
     @InjectRepository(UserChannel)
     private readonly repo: Repository<UserChannel>,
     private readonly telegbot: TelegbotService,
+    private readonly adRequestService: AdRequestService,
   ) {}
 
   async getChannelsByUserId(userId: string): Promise<UserChannel[]> {
@@ -37,6 +42,12 @@ export class UserChannelService {
   ): Promise<UserChannel> {
     const channel = await this.getChannelByIdAndUser(channelId, userId);
     if (!channel) throw new Error('Channel not found or access denied.');
+    const ongoing = await this.adRequestService.hasOngoingAdRequest(channelId);
+    if (ongoing) {
+      throw new BadRequestException(
+        'Cannot update channel while there is an ongoing advertisement request (selection, approved, or posted).',
+      );
+    }
     const toUpdate: Partial<UserChannel> = {};
     if (updates.postPrice !== undefined) toUpdate.postPrice = updates.postPrice || null;
     if (updates.adTimeHours !== undefined) toUpdate.adTimeHours = updates.adTimeHours;
@@ -48,6 +59,12 @@ export class UserChannelService {
   async refreshChannelStats(userId: string, channelId: string): Promise<UserChannel> {
     const channel = await this.getChannelByIdAndUser(channelId, userId);
     if (!channel) throw new Error('Channel not found or access denied.');
+    const ongoing = await this.adRequestService.hasOngoingAdRequest(channelId);
+    if (ongoing) {
+      throw new BadRequestException(
+        'Cannot refresh channel stats while there is an ongoing advertisement request (selection, approved, or posted).',
+      );
+    }
     const info = await this.telegbot.getChannelInfo(channel.channelUsername);
     if (info.ok) {
       const toUpdate: Partial<UserChannel> = {
@@ -55,6 +72,7 @@ export class UserChannelService {
       };
       if (typeof info.membersCount === 'number') toUpdate.subscriberCount = info.membersCount;
       if (info.channelName != null) toUpdate.channelName = info.channelName;
+      if (info.photoFileId != null) toUpdate.channelPhotoFileId = info.photoFileId;
       await this.repo.update(channelId, toUpdate);
     }
     return this.repo.findOne({ where: { id: channelId } }) as Promise<UserChannel>;
@@ -73,6 +91,55 @@ export class UserChannelService {
     const total = await qb.getCount();
     const channels = await qb.take(limit).skip(offset).getMany();
     return { channels, total };
+  }
+
+  /**
+   * Get a single available channel (owned by another user) by id.
+   * If stats are stale (last fetch > 10 mins ago) or never fetched, refresh from Telegram and log.
+   */
+  async getAvailableChannelDetail(channelId: string, currentUserId: string): Promise<UserChannel> {
+    const channel = await this.repo.findOne({ where: { id: channelId } });
+    if (!channel) throw new NotFoundException('Channel not found.');
+    if (channel.userId === currentUserId) {
+      throw new NotFoundException('This is your own channel. Use Profile to view it.');
+    }
+
+    const now = Date.now();
+    const lastFetched = channel.statsFetchedAt ? channel.statsFetchedAt.getTime() : 0;
+    const isStale =
+      !channel.statsFetchedAt ||
+      now - lastFetched > CHANNEL_STATS_REFRESH_THRESHOLD_MS;
+
+    if (isStale) {
+      await this.refreshChannelStatsByChannelId(channelId);
+      const updated = await this.repo.findOne({ where: { id: channelId } });
+      return updated as UserChannel;
+    }
+
+    return channel;
+  }
+
+  /**
+   * Refresh subscriber count and name from telegbot for a channel by id.
+   * Used for "available" channels when user views detail and stats are stale.
+   */
+  private async refreshChannelStatsByChannelId(channelId: string): Promise<void> {
+    const channel = await this.repo.findOne({ where: { id: channelId } });
+    if (!channel) return;
+
+    // eslint-disable-next-line no-console
+    console.log(`[UserChannelService] Updating channel stats for channel id ${channelId} (stale or never fetched).`);
+
+    const info = await this.telegbot.getChannelInfo(channel.channelUsername);
+    if (info.ok) {
+      const toUpdate: Partial<UserChannel> = {
+        statsFetchedAt: new Date(),
+      };
+      if (typeof info.membersCount === 'number') toUpdate.subscriberCount = info.membersCount;
+      if (info.channelName != null) toUpdate.channelName = info.channelName;
+      if (info.photoFileId != null) toUpdate.channelPhotoFileId = info.photoFileId;
+      await this.repo.update(channelId, toUpdate);
+    }
   }
 
   async addChannel(user: User, channelUsername: string, postPrice?: string | null): Promise<UserChannel> {

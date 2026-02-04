@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { userApi } from './services/api';
 import type { UserChannel } from './types';
+import { postPriceToDisplay, displayToPostPrice } from './utils/usdt';
 
 interface Props {
   open: boolean;
@@ -20,7 +21,7 @@ export default function EditChannelModal({ open, onClose, channel, onSuccess }: 
 
   useEffect(() => {
     if (channel) {
-      setPostPrice(channel.postPrice ?? '');
+      setPostPrice(postPriceToDisplay(channel.postPrice));
       setAdTimeHours(channel.adTimeHours ?? 24);
     }
   }, [channel]);
@@ -31,8 +32,9 @@ export default function EditChannelModal({ open, onClose, channel, onSuccess }: 
     setSubmitting(true);
     setError(null);
     try {
+      const priceSmallest = displayToPostPrice(postPrice);
       await userApi.updateChannel(channel.id, {
-        postPrice: postPrice.trim() || null,
+        postPrice: priceSmallest || null,
         adTimeHours,
       });
       onSuccess();
@@ -95,10 +97,11 @@ export default function EditChannelModal({ open, onClose, channel, onSuccess }: 
             </p>
           )}
           <div className="mb-4">
-            <label className="mb-1 block text-xs text-[var(--tg-theme-hint-color)]">Post price</label>
+            <label className="mb-1 block text-xs text-[var(--tg-theme-hint-color)]">Post price (USDT)</label>
             <input
               type="text"
-              placeholder="e.g. 100 or 0.5 USDT"
+              inputMode="decimal"
+              placeholder="e.g. 1 or 0.5 USDT (6 decimals)"
               value={postPrice}
               onChange={(e) => setPostPrice(e.target.value)}
               className="w-full rounded-lg border border-[var(--tg-theme-hint-color)]/30 bg-[var(--tg-theme-secondary-bg-color)] px-3 py-2 text-[var(--tg-theme-text-color)]"

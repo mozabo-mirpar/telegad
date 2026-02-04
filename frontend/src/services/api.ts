@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { User, NetworksResponse, Withdraw, UserChannel, Post, PostsResponse, AvailableChannelsResponse } from '../types';
+import type { User, NetworksResponse, Withdraw, UserChannel, Post, PostsResponse, AvailableChannelsResponse, AdRequest } from '../types';
 
 const PRODUCTION_API_URL = 'https://api-telegad.paytopedia.top';
 
@@ -76,6 +76,30 @@ export const userApi = {
 
   getAvailableChannels: (limit?: number, offset?: number): Promise<AvailableChannelsResponse> =>
     api.get('/users/me/channels/available', { params: { limit, offset } }).then((res) => res.data),
+
+  getAvailableChannelDetail: (channelId: string): Promise<UserChannel> =>
+    api.get(`/users/me/channels/available/${channelId}`).then((res) => res.data),
+
+  createAdRequest: (channelId: string, postId: string): Promise<AdRequest> =>
+    api.post('/users/me/ad-requests', { channelId, postId }).then((res) => res.data),
+
+  getMyAdRequests: (): Promise<AdRequest[]> =>
+    api.get('/users/me/ad-requests').then((res) => res.data),
+
+  getIncomingAdRequests: (): Promise<AdRequest[]> =>
+    api.get('/users/me/channels/requests').then((res) => res.data),
+
+  approveAdRequest: (requestId: string): Promise<AdRequest> =>
+    api.patch(`/users/me/ad-requests/${requestId}/approve`).then((res) => res.data),
+
+  disapproveAdRequest: (requestId: string): Promise<AdRequest> =>
+    api.patch(`/users/me/ad-requests/${requestId}/disapprove`).then((res) => res.data),
+
+  cancelAdRequest: (requestId: string): Promise<AdRequest> =>
+    api.patch(`/users/me/ad-requests/${requestId}/cancel`).then((res) => res.data),
+
+  deleteAdRequest: (requestId: string): Promise<{ ok: boolean }> =>
+    api.delete(`/users/me/ad-requests/${requestId}`).then((res) => res.data),
 };
 
 export const networksApi = {

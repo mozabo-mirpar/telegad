@@ -7,6 +7,7 @@ import { AuthModule } from '../auth/auth.module';
 import { WithdrawModule } from '../withdraw/withdraw.module';
 import { UserChannelModule } from '../user-channel/user-channel.module';
 import { PostModule } from '../post/post.module';
+import { AdRequestModule } from '../ad-request/ad-request.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { PostModule } from '../post/post.module';
     forwardRef(() => WithdrawModule),
     UserChannelModule,
     forwardRef(() => PostModule),
+    AdRequestModule,
   ],
   controllers: [UserController],
   providers: [UserService],

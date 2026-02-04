@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { userApi } from './services/api';
+import { displayToPostPrice } from './utils/usdt';
 
 interface Props {
   open: boolean;
@@ -23,7 +24,8 @@ export default function AddChannelModal({ open, onClose, onSuccess }: Props) {
     setSubmitting(true);
     setError(null);
     try {
-      await userApi.addChannel(username, postPrice.trim() || undefined);
+      const priceSmallest = displayToPostPrice(postPrice);
+      await userApi.addChannel(username, priceSmallest || undefined);
       onSuccess();
       onClose();
       setChannelUsername('');
@@ -78,10 +80,11 @@ export default function AddChannelModal({ open, onClose, onSuccess }: Props) {
             />
           </div>
           <div className="mb-4">
-            <label className="mb-1 block text-xs text-[var(--tg-theme-hint-color)]">Post price (optional)</label>
+            <label className="mb-1 block text-xs text-[var(--tg-theme-hint-color)]">Post price (optional, USDT)</label>
             <input
               type="text"
-              placeholder="e.g. 100 or 0.5 USDT"
+              inputMode="decimal"
+              placeholder="e.g. 1 or 0.5 USDT (6 decimals)"
               value={postPrice}
               onChange={(e) => setPostPrice(e.target.value)}
               className="w-full rounded-lg border border-[var(--tg-theme-hint-color)]/30 bg-[var(--tg-theme-secondary-bg-color)] px-3 py-2 text-[var(--tg-theme-text-color)]"
