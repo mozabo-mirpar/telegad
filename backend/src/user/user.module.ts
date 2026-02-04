@@ -8,6 +8,8 @@ import { WithdrawModule } from '../withdraw/withdraw.module';
 import { UserChannelModule } from '../user-channel/user-channel.module';
 import { PostModule } from '../post/post.module';
 import { AdRequestModule } from '../ad-request/ad-request.module';
+import { DepositModule } from '../deposit/deposit.module';
+import { BalanceTransactionModule } from '../balance-transaction/balance-transaction.module';
 
 @Module({
   imports: [
@@ -17,6 +19,8 @@ import { AdRequestModule } from '../ad-request/ad-request.module';
     UserChannelModule,
     forwardRef(() => PostModule),
     AdRequestModule,
+    forwardRef(() => DepositModule),
+    BalanceTransactionModule,
   ],
   controllers: [UserController],
   providers: [UserService],

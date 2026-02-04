@@ -8,6 +8,7 @@ import { EvmService } from '../evm/evm.service';
 import { UserService } from '../user/user.service';
 import { User } from '../user/entities/user.entity';
 import { CreateWithdrawDto } from './dto/create-withdraw.dto';
+import { BalanceTransactionService } from '../balance-transaction/balance-transaction.service';
 
 const MAX_RETRY = 10;
 const JOB_INTERVAL_MS = 60 * 1000;
@@ -24,6 +25,7 @@ export class WithdrawService implements OnModuleInit {
     private readonly pluton: PlutonService,
     private readonly evm: EvmService,
     private readonly userService: UserService,
+    private readonly balanceTransactionService: BalanceTransactionService,
     private readonly config: ConfigService,
   ) {
     this.sourceChainId = Number(this.config.get('SOURCE_CHAIN_ID', this.config.get('DESTINATION_CHAIN_ID', 8453)));
@@ -51,14 +53,15 @@ export class WithdrawService implements OnModuleInit {
     return BigInt(Math.floor(Number(sum)));
   }
 
-  /** Available = totalDeposited - totalWithdrawn - totalReserved - totalSpentOnAds - pending withdraws. */
+  /** Available = totalDeposited + totalAddsPayment - totalReserved - totalSpentOnAds - totalWithdrawn - pending withdraws. */
   async getAvailableBalance(user: User): Promise<bigint> {
     const deposited = BigInt(user.totalDeposited ?? '0');
+    const addsPayment = BigInt(user.totalAddsPayment ?? '0');
     const withdrawn = BigInt(user.totalWithdrawn ?? '0');
     const reserved = BigInt(user.totalReserved ?? '0');
     const spentOnAds = BigInt(user.totalSpentOnAds ?? '0');
     const pending = await this.getPendingWithdrawSum(user.id);
-    const available = deposited - withdrawn - reserved - spentOnAds - pending;
+    const available = deposited + addsPayment - withdrawn - reserved - spentOnAds - pending;
     return available < 0n ? 0n : available;
   }
 
@@ -84,7 +87,14 @@ export class WithdrawService implements OnModuleInit {
       status: 'pending' as WithdrawStatus,
       retry: 0,
     });
-    return this.withdrawRepository.save(w);
+    const saved = await this.withdrawRepository.save(w);
+    await this.balanceTransactionService.create({
+      userId: user.id,
+      type: 'withdraw',
+      amount: (BigInt(dto.amount) * -1n).toString(),
+      withdrawId: saved.id,
+    });
+    return saved;
   }
 
   private async incRetry(w: Withdraw, failedStatus: WithdrawStatus): Promise<void> {

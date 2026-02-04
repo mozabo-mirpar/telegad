@@ -11,11 +11,43 @@ export interface User {
   totalDeposited: string;
   totalWithdrawn: string;
   totalReserved: string;
+  totalSpentOnAds: string;
+  totalAddsPayment: string;
+  depositsLastFetchedAt: string | null;
   createdAt: string;
   updatedAt: string | null;
   isActive: boolean;
   isUpdatable: boolean;
   version: number;
+}
+
+/** Balance = totalDeposited + totalAddsPayment - totalReserved - totalSpentOnAds - totalWithdrawn */
+export type BalanceTransactionType =
+  | 'reserved'
+  | 'reserved_refund'
+  | 'adds_payment'
+  | 'spent_on_ad'
+  | 'withdraw';
+
+export interface BalanceTransaction {
+  id: string;
+  userId: string;
+  type: BalanceTransactionType;
+  amount: string;
+  adRequestId: string | null;
+  withdrawId: string | null;
+  createdAt: string;
+}
+
+export interface Deposit {
+  id: string;
+  userId: string;
+  depositronId: string;
+  amountOut: string;
+  txHash: string | null;
+  sourceChainId: number | null;
+  seenAt: string | null;
+  createdAt: string;
 }
 
 export type WithdrawStatus =

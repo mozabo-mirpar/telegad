@@ -33,7 +33,9 @@ export interface DepositronDeposit {
   status: string;
   txHash?: string;
   sourceChainId?: number;
+  seenAt?: string;
   createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface WalletStatusResponse {

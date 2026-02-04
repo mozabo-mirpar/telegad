@@ -49,9 +49,11 @@ export default function WithdrawModal({ open, onClose, user, onSuccess }: Props)
   const availableFormatted = user
     ? formatBalance(
         (
-          BigInt(user.totalDeposited ?? '0') -
-          BigInt(user.totalWithdrawn ?? '0') -
-          BigInt(user.totalReserved ?? '0')
+          BigInt(user.totalDeposited ?? '0') +
+          BigInt(user.totalAddsPayment ?? '0') -
+          BigInt(user.totalReserved ?? '0') -
+          BigInt(user.totalSpentOnAds ?? '0') -
+          BigInt(user.totalWithdrawn ?? '0')
         ).toString(),
         USDT_DECIMALS
       )

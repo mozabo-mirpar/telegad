@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { userApi } from './services/api';
-import type { User, Withdraw, UserChannel, Post, AdRequest } from './types';
+import type { User, Withdraw, UserChannel, Post, AdRequest, BalanceTransaction, Deposit, BalanceTransactionType } from './types';
 import { postPriceToDisplay } from './utils/usdt';
 
 const DepositModal = React.lazy(() => import('./DepositModal'));
@@ -10,7 +10,7 @@ const EditChannelModal = React.lazy(() => import('./EditChannelModal'));
 const CreatePostModal = React.lazy(() => import('./CreatePostModal'));
 const PostDetailModal = React.lazy(() => import('./PostDetailModal'));
 
-type Tab = 'home' | 'funds' | 'profile' | 'posts';
+type Tab = 'home' | 'funds' | 'profile';
 
 const TELEGBOT_URL = import.meta.env.VITE_TELEGBOT_URL ?? '';
 
@@ -77,6 +77,17 @@ function formatWithdrawStatus(status: Withdraw['status']): string {
   return map[status] ?? status;
 }
 
+function transactionTypeLabel(type: BalanceTransactionType): string {
+  const map: Record<BalanceTransactionType, string> = {
+    reserved: 'Reserved',
+    reserved_refund: 'Reserved refund',
+    adds_payment: 'Ads payment',
+    spent_on_ad: 'Spent on ad',
+    withdraw: 'Withdraw',
+  };
+  return map[type] ?? type;
+}
+
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -102,10 +113,17 @@ function App() {
   const [allPostsLoading, setAllPostsLoading] = useState(false);
   const [allPostsOffset, setAllPostsOffset] = useState(0);
   const [hasMorePosts, setHasMorePosts] = useState(true);
+  const [showAllPostsView, setShowAllPostsView] = useState(false);
+  const [showFundsView, setShowFundsView] = useState(false);
   const [incomingAdRequests, setIncomingAdRequests] = useState<AdRequest[]>([]);
   const [incomingAdRequestsLoading, setIncomingAdRequestsLoading] = useState(false);
   const [myAdRequests, setMyAdRequests] = useState<AdRequest[]>([]);
   const [myAdRequestsLoading, setMyAdRequestsLoading] = useState(false);
+  const [transactions, setTransactions] = useState<BalanceTransaction[]>([]);
+  const [transactionsLoading, setTransactionsLoading] = useState(false);
+  const [deposits, setDeposits] = useState<Deposit[]>([]);
+  const [depositsLastUpdated, setDepositsLastUpdated] = useState<string | null>(null);
+  const [depositsLoading, setDepositsLoading] = useState(false);
 
   const loadUser = useCallback((initData: string) => {
     return userApi
@@ -234,39 +252,75 @@ function App() {
       .finally(() => setMyAdRequestsLoading(false));
   }, []);
 
+  const loadTransactions = useCallback(() => {
+    setTransactionsLoading(true);
+    userApi
+      .getTransactions(50, 0)
+      .then(setTransactions)
+      .catch(() => setTransactions([]))
+      .finally(() => setTransactionsLoading(false));
+  }, []);
+
+  const loadDeposits = useCallback((refresh?: boolean) => {
+    setDepositsLoading(true);
+    userApi
+      .getDeposits(refresh)
+      .then(({ deposits: d, lastUpdated }) => {
+        setDeposits(d);
+        setDepositsLastUpdated(lastUpdated);
+      })
+      .catch(() => {})
+      .finally(() => setDepositsLoading(false));
+  }, []);
+
   useEffect(() => {
-    if (tab === 'funds') loadWithdraws();
-    if (tab === 'profile') loadChannels();
+    if (tab === 'profile') {
+      loadChannels();
+      loadHomePosts();
+    }
     if (tab === 'home') {
       loadHomePosts();
       loadIncomingAdRequests();
       loadMyAdRequests();
     }
-    if (tab === 'posts') {
+  }, [tab, loadWithdraws, loadTransactions, loadDeposits, loadChannels, loadHomePosts, loadAllPosts, loadIncomingAdRequests, loadMyAdRequests]);
+
+  useEffect(() => {
+    if (showAllPostsView) {
       setAllPostsOffset(0);
       setHasMorePosts(true);
       loadAllPosts(0);
     }
-  }, [tab, loadWithdraws, loadChannels, loadHomePosts, loadAllPosts, loadIncomingAdRequests, loadMyAdRequests]);
+  }, [showAllPostsView, loadAllPosts]);
 
-  const balanceFormatted = user ? formatBalance(user.totalDeposited, 6) : '0.00';
-  const withdrawnFormatted = user ? formatBalance(user.totalWithdrawn ?? '0', 6) : '0.00';
+  useEffect(() => {
+    if (showFundsView) {
+      loadWithdraws();
+      loadTransactions();
+      loadDeposits();
+    }
+  }, [showFundsView, loadWithdraws, loadTransactions, loadDeposits]);
+
   const reservedFormatted = user ? formatBalance(user.totalReserved ?? '0', 6) : '0.00';
-  const accountBalance =
+  const balance =
     user
       ? (
-          BigInt(user.totalDeposited ?? '0') -
-          BigInt(user.totalWithdrawn ?? '0') -
-          BigInt(user.totalReserved ?? '0')
+          BigInt(user.totalDeposited ?? '0') +
+          BigInt(user.totalAddsPayment ?? '0') -
+          BigInt(user.totalReserved ?? '0') -
+          BigInt(user.totalSpentOnAds ?? '0') -
+          BigInt(user.totalWithdrawn ?? '0')
         ).toString()
       : '0';
-  const accountBalanceFormatted = user ? formatBalance(accountBalance, 6) : '0.00';
+  const balanceFormatted = user ? formatBalance(balance, 6) : '0.00';
+  const accountBalanceFormatted = balanceFormatted;
 
   const onWithdrawSuccess = useCallback(() => {
     const initData = localStorage.getItem('telegram_init_data');
     if (initData) loadUser(initData);
     loadWithdraws();
-  }, [loadUser, loadWithdraws]);
+    loadTransactions();
+  }, [loadUser, loadWithdraws, loadTransactions]);
 
   const onAddChannelSuccess = useCallback(() => {
     loadChannels();
@@ -341,20 +395,6 @@ function App() {
         </button>
         <button
           type="button"
-          onClick={() => setTab('funds')}
-          className={`flex-1 py-3 text-sm font-medium ${tab === 'funds' ? 'border-b-2 border-[var(--tg-theme-button-color)] text-[var(--tg-theme-button-color)]' : 'text-[var(--tg-theme-hint-color)]'}`}
-        >
-          Funds
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('posts')}
-          className={`flex-1 py-3 text-sm font-medium ${tab === 'posts' ? 'border-b-2 border-[var(--tg-theme-button-color)] text-[var(--tg-theme-button-color)]' : 'text-[var(--tg-theme-hint-color)]'}`}
-        >
-          Posts
-        </button>
-        <button
-          type="button"
           onClick={() => setTab('profile')}
           className={`flex-1 py-3 text-sm font-medium ${tab === 'profile' ? 'border-b-2 border-[var(--tg-theme-button-color)] text-[var(--tg-theme-button-color)]' : 'text-[var(--tg-theme-hint-color)]'}`}
         >
@@ -363,7 +403,271 @@ function App() {
       </div>
 
       <div className="mx-auto max-w-md p-4">
-        {tab === 'home' && (
+        {selectedPost ? (
+          <Suspense fallback={<p className="text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>}>
+            <PostDetailModal
+              post={selectedPost}
+              asPage
+              onBack={() => setSelectedPost(null)}
+              onSuccess={() => {
+                setSelectedPost(null);
+                loadHomePosts();
+                setAllPostsOffset(0);
+                loadAllPosts(0);
+              }}
+              onReserved={() => {
+                refreshUser();
+                loadMyAdRequests();
+              }}
+            />
+          </Suspense>
+        ) : showFundsView ? (
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowFundsView(false)}
+                className="rounded-lg py-2 pr-2 text-sm font-medium text-[var(--tg-theme-button-color)]"
+              >
+                ← Back
+              </button>
+              <h1 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">Balance &amp; funds</h1>
+            </div>
+            <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
+              <p className="text-sm text-[var(--tg-theme-hint-color)]">Balance</p>
+              <p className="text-lg font-semibold text-[var(--tg-theme-text-color)]">{balanceFormatted} USDT</p>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setWithdrawOpen(true)}
+                className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-[var(--tg-theme-hint-color)]/30 py-3 text-[var(--tg-theme-text-color)] font-medium"
+              >
+                <span aria-hidden>↗</span> Withdraw
+              </button>
+              <button
+                type="button"
+                onClick={ensureAddressAndOpenDeposit}
+                className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[var(--tg-theme-button-color)] py-3 text-[var(--tg-theme-button-text-color)] font-medium"
+              >
+                + Deposit
+              </button>
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-sm font-medium text-[var(--tg-theme-hint-color)]">Transaction history</h2>
+                <button
+                  type="button"
+                  onClick={loadTransactions}
+                  disabled={transactionsLoading}
+                  className="text-xs text-[var(--tg-theme-button-color)] disabled:opacity-50"
+                >
+                  {transactionsLoading ? 'Loading…' : 'Refresh'}
+                </button>
+              </div>
+              {transactionsLoading && !transactions.length ? (
+                <p className="py-4 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
+              ) : transactions.length === 0 ? (
+                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-6 text-center text-sm text-[var(--tg-theme-hint-color)]">No transactions yet.</p>
+              ) : (
+                <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] overflow-hidden">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--tg-theme-hint-color)]/20 text-[var(--tg-theme-hint-color)]">
+                        <th className="p-2 font-medium">Type</th>
+                        <th className="p-2 font-medium text-right">Amount</th>
+                        <th className="p-2 font-medium">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {transactions.map((tx) => {
+                        const amt = BigInt(tx.amount);
+                        const isCredit = amt > 0n;
+                        return (
+                          <tr key={tx.id} className="border-b border-[var(--tg-theme-hint-color)]/10 last:border-0">
+                            <td className="p-2 text-[var(--tg-theme-text-color)]">{transactionTypeLabel(tx.type)}</td>
+                            <td className={`p-2 text-right ${isCredit ? 'text-green-600' : 'text-[var(--tg-theme-text-color)]'}`}>
+                              {isCredit ? '+' : ''}{formatBalance(amt < 0n ? (-amt).toString() : tx.amount, 6)} USDT
+                            </td>
+                            <td className="p-2 text-xs text-[var(--tg-theme-hint-color)]">{new Date(tx.createdAt).toLocaleString()}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-sm font-medium text-[var(--tg-theme-hint-color)]">Withdraw requests</h2>
+                <button
+                  type="button"
+                  onClick={loadWithdraws}
+                  disabled={withdrawsLoading}
+                  className="text-xs text-[var(--tg-theme-button-color)] disabled:opacity-50"
+                >
+                  {withdrawsLoading ? 'Loading…' : 'Refresh'}
+                </button>
+              </div>
+              {withdrawsLoading && !withdraws?.length ? (
+                <p className="py-4 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
+              ) : withdraws === null || withdraws.length === 0 ? (
+                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-6 text-center text-sm text-[var(--tg-theme-hint-color)]">No withdraw requests yet.</p>
+              ) : (
+                <ul className="space-y-2">
+                  {withdraws.map((w) => (
+                    <li
+                      key={w.id}
+                      className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-3"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[var(--tg-theme-text-color)]">{formatBalance(w.amount, 6)} USDT</span>
+                        <span className={`text-xs ${w.status === 'sent' ? 'text-green-600' : w.status.startsWith('failed') ? 'text-red-600' : 'text-[var(--tg-theme-hint-color)]'}`}>
+                          {formatWithdrawStatus(w.status)}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-xs text-[var(--tg-theme-hint-color)]">
+                        To {w.destinationAddress.slice(0, 6)}…{w.destinationAddress.slice(-4)}
+                      </p>
+                      {w.txHash && (
+                        <p className="mt-1 text-xs text-[var(--tg-theme-hint-color)]">
+                          Tx: {w.txHash.slice(0, 10)}…{w.txHash.slice(-8)}
+                        </p>
+                      )}
+                      <p className="mt-0.5 text-xs text-[var(--tg-theme-hint-color)]">
+                        {new Date(w.createdAt).toLocaleString()}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-sm font-medium text-[var(--tg-theme-hint-color)]">Deposits</h2>
+                <div className="flex items-center gap-2">
+                  {depositsLastUpdated && (
+                    <span className="text-xs text-[var(--tg-theme-hint-color)]">
+                      Updated {new Date(depositsLastUpdated).toLocaleString()}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => loadDeposits(true)}
+                    disabled={depositsLoading}
+                    className="text-xs text-[var(--tg-theme-button-color)] disabled:opacity-50"
+                  >
+                    {depositsLoading ? 'Loading…' : 'Refresh from Depositron'}
+                  </button>
+                </div>
+              </div>
+              {depositsLoading && !deposits.length ? (
+                <p className="py-4 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
+              ) : deposits.length === 0 ? (
+                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-6 text-center text-sm text-[var(--tg-theme-hint-color)]">No deposits yet. Deposit USDT to your address or refresh to fetch from chain.</p>
+              ) : (
+                <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] overflow-hidden">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--tg-theme-hint-color)]/20 text-[var(--tg-theme-hint-color)]">
+                        <th className="p-2 font-medium">Amount</th>
+                        <th className="p-2 font-medium">Tx</th>
+                        <th className="p-2 font-medium">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {deposits.map((d) => (
+                        <tr key={d.id} className="border-b border-[var(--tg-theme-hint-color)]/10 last:border-0">
+                          <td className="p-2 text-[var(--tg-theme-text-color)]">+{formatBalance(d.amountOut, 6)} USDT</td>
+                          <td className="p-2 text-xs text-[var(--tg-theme-hint-color)] truncate max-w-[100px]" title={d.txHash ?? ''}>
+                            {d.txHash ? `${d.txHash.slice(0, 6)}…${d.txHash.slice(-4)}` : '—'}
+                          </td>
+                          <td className="p-2 text-xs text-[var(--tg-theme-hint-color)]">{new Date(d.seenAt ?? d.createdAt).toLocaleString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : showAllPostsView ? (
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAllPostsView(false)}
+                className="rounded-lg py-2 pr-2 text-sm font-medium text-[var(--tg-theme-button-color)]"
+              >
+                ← Back
+              </button>
+              <h1 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">All posts</h1>
+            </div>
+            {allPostsLoading && allPosts.length === 0 ? (
+              <p className="py-8 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
+            ) : allPosts.length === 0 ? (
+              <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-8 text-center text-sm text-[var(--tg-theme-hint-color)]">
+                No posts yet. Send or forward a message to the bot to add one.
+              </p>
+            ) : (
+              <>
+                <p className="text-xs text-[var(--tg-theme-hint-color)]">{allPostsTotal} post{allPostsTotal !== 1 ? 's' : ''}</p>
+                <ul className="space-y-3 max-h-[60vh] overflow-y-auto pb-4" style={{ scrollbarWidth: 'thin' }}>
+                  {allPosts.map((post) => {
+                    const fileId = getPostPhotoFileId(post.content);
+                    const imgSrc = TELEGBOT_URL && fileId ? `${TELEGBOT_URL}/file/${fileId}` : null;
+                    return (
+                      <li key={post.id}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPost(post)}
+                          className="w-full flex gap-3 rounded-2xl overflow-hidden bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 shadow-sm p-0 text-left"
+                        >
+                          <div className="shrink-0 w-20 h-20 rounded-l-2xl overflow-hidden bg-[var(--tg-theme-hint-color)]/10">
+                            {imgSrc ? (
+                              <img
+                                src={imgSrc}
+                                alt=""
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-[var(--tg-theme-hint-color)] text-xs p-2 text-center">
+                                {(() => {
+                                  const p = getPostPreview(post.content);
+                                  return p.length > 18 ? `${p.slice(0, 18)}…` : p;
+                                })()}
+                              </div>
+                            )}
+                          </div>
+                          <div className="min-w-0 flex-1 py-2 pr-3 flex flex-col justify-center">
+                            <p className="text-sm text-[var(--tg-theme-text-color)] break-words line-clamp-2">
+                              {getPostPreview(post.content)}
+                            </p>
+                            <p className="mt-0.5 text-xs text-[var(--tg-theme-hint-color)]">
+                              {new Date(post.createdAt).toLocaleString()}
+                            </p>
+                          </div>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {hasMorePosts && (
+                  <button
+                    type="button"
+                    onClick={loadMoreAllPosts}
+                    disabled={allPostsLoading}
+                    className="w-full rounded-xl border border-[var(--tg-theme-hint-color)]/30 py-2 text-sm font-medium text-[var(--tg-theme-text-color)] disabled:opacity-50"
+                  >
+                    {allPostsLoading ? 'Loading…' : 'Load more'}
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        ) : tab === 'home' ? (
           <>
             <p className="text-lg text-[var(--tg-theme-text-color)]">
               Hello, <strong>{formatName(user!)}</strong>!
@@ -371,8 +675,15 @@ function App() {
 
             <div className="mt-4 flex items-center justify-between rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
               <div>
-                <p className="text-sm text-[var(--tg-theme-hint-color)]">Total deposited</p>
-                <p className="text-xl font-semibold text-[var(--tg-theme-text-color)]">{balanceFormatted}</p>
+                <p className="text-sm text-[var(--tg-theme-hint-color)]">Balance</p>
+                <p className="text-xl font-semibold text-[var(--tg-theme-text-color)]">{balanceFormatted} USDT</p>
+                <button
+                  type="button"
+                  onClick={() => setShowFundsView(true)}
+                  className="mt-1 text-xs font-medium text-[var(--tg-theme-button-color)]"
+                >
+                  Click for details
+                </button>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -388,6 +699,15 @@ function App() {
                   ) : (
                     '↻'
                   )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWithdrawOpen(true)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--tg-theme-hint-color)]/30 text-[var(--tg-theme-text-color)]"
+                  aria-label="Withdraw"
+                  title="Withdraw"
+                >
+                  <span aria-hidden>↗</span>
                 </button>
                 <button
                   type="button"
@@ -413,76 +733,6 @@ function App() {
               >
                 +
               </button>
-            </div>
-
-            <div className="mt-4">
-              <h2 className="mb-2 text-sm font-medium text-[var(--tg-theme-hint-color)]">My posts</h2>
-              {homePostsLoading && !homePosts?.length ? (
-                <p className="py-4 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
-              ) : !homePosts?.length ? (
-                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-6 text-center text-sm text-[var(--tg-theme-hint-color)]">
-                  No posts yet. Send or forward a message to the bot to add one.
-                </p>
-              ) : (
-                <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1" style={{ scrollbarWidth: 'thin' }}>
-                  {homePosts.slice(0, 9).map((post) => {
-                    const fileId = getPostPhotoFileId(post.content);
-                    const imgSrc = TELEGBOT_URL && fileId ? `${TELEGBOT_URL}/file/${fileId}` : null;
-                    return (
-                      <button
-                        key={post.id}
-                        type="button"
-                        onClick={() => {
-                          setTab('posts');
-                          setSelectedPost(post);
-                        }}
-                        className="relative flex shrink-0 w-28 h-28 rounded-2xl overflow-hidden bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 shadow-sm text-left"
-                      >
-                        {imgSrc ? (
-                          <>
-                            <img
-                              src={imgSrc}
-                              alt=""
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                            />
-                            <div className="absolute bottom-0 left-0 right-0 py-1 px-1.5 bg-black/50 text-[10px] text-white/95 text-center">
-                              {new Date(post.createdAt).toLocaleDateString()}
-                            </div>
-                          </>
-                        ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center">
-                            <p className="line-clamp-3 text-xs text-[var(--tg-theme-text-color)] break-words flex-1 min-h-0">
-                              {getPostPreview(post.content)}
-                            </p>
-                            <p className="text-[10px] text-[var(--tg-theme-hint-color)] mt-auto">
-                              {new Date(post.createdAt).toLocaleDateString()}
-                            </p>
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={() => setTab('posts')}
-                    className="flex shrink-0 w-28 h-28 rounded-2xl overflow-hidden relative items-center justify-center border border-[var(--tg-theme-hint-color)]/15 shadow-sm bg-[var(--tg-theme-secondary-bg-color)]"
-                  >
-                    <span className="absolute inset-0 bg-black/50 backdrop-blur-sm" aria-hidden />
-                    <span className="relative z-10 text-center px-2 text-white">
-                      {homePostsTotal > 9 ? (
-                        <>
-                          <span className="block text-lg font-semibold drop-shadow">+{homePostsTotal - 9}</span>
-                          <span className="block text-xs opacity-90 drop-shadow">more</span>
-                        </>
-                      ) : (
-                        <span className="block text-xs font-medium drop-shadow">{homePostsTotal} post{homePostsTotal !== 1 ? 's' : ''}</span>
-                      )}
-                      <span className="block text-xs font-medium mt-1 drop-shadow">Tap to see all posts</span>
-                    </span>
-                  </button>
-                </div>
-              )}
             </div>
 
             {/* Requests for your channels (channel owner) – selection (approve/disapprove) and approved (cancel) */}
@@ -611,168 +861,7 @@ function App() {
               )}
             </div>
           </>
-        )}
-
-        {tab === 'funds' && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
-                <p className="text-sm text-[var(--tg-theme-hint-color)]">Total deposited</p>
-                <p className="text-lg font-semibold text-[var(--tg-theme-text-color)]">{balanceFormatted}</p>
-              </div>
-              <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
-                <p className="text-sm text-[var(--tg-theme-hint-color)]">Total withdrawn</p>
-                <p className="text-lg font-semibold text-[var(--tg-theme-text-color)]">{withdrawnFormatted}</p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setWithdrawOpen(true)}
-              className="w-full rounded-xl bg-[var(--tg-theme-button-color)] py-3 text-[var(--tg-theme-button-text-color)] font-medium"
-            >
-              Withdraw USDT
-            </button>
-
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-sm font-medium text-[var(--tg-theme-hint-color)]">Withdraw request history</h2>
-                <button
-                  type="button"
-                  onClick={loadWithdraws}
-                  disabled={withdrawsLoading}
-                  className="text-xs text-[var(--tg-theme-button-color)] disabled:opacity-50"
-                >
-                  {withdrawsLoading ? 'Loading…' : 'Refresh'}
-                </button>
-              </div>
-              {withdrawsLoading && !withdraws?.length ? (
-                <p className="py-4 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
-              ) : withdraws === null || withdraws.length === 0 ? (
-                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-6 text-center text-sm text-[var(--tg-theme-hint-color)]">No withdraw requests yet.</p>
-              ) : (
-                <ul className="space-y-2">
-                  {withdraws.map((w) => (
-                    <li
-                      key={w.id}
-                      className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-3"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[var(--tg-theme-text-color)]">{formatBalance(w.amount, 6)} USDT</span>
-                        <span className={`text-xs ${w.status === 'sent' ? 'text-green-600' : w.status.startsWith('failed') ? 'text-red-600' : 'text-[var(--tg-theme-hint-color)]'}`}>
-                          {formatWithdrawStatus(w.status)}
-                        </span>
-                      </div>
-                      <p className="mt-1 truncate text-xs text-[var(--tg-theme-hint-color)]">
-                        To {w.destinationAddress.slice(0, 6)}…{w.destinationAddress.slice(-4)}
-                      </p>
-                      {w.txHash && (
-                        <p className="mt-1 text-xs text-[var(--tg-theme-hint-color)]">
-                          Tx: {w.txHash.slice(0, 10)}…{w.txHash.slice(-8)}
-                        </p>
-                      )}
-                      <p className="mt-0.5 text-xs text-[var(--tg-theme-hint-color)]">
-                        {new Date(w.createdAt).toLocaleString()}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        )}
-
-        {tab === 'posts' && (
-          <div className="space-y-4">
-            {selectedPost ? (
-              <Suspense fallback={<p className="text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>}>
-                <PostDetailModal
-                  post={selectedPost}
-                  asPage
-                  onBack={() => setSelectedPost(null)}
-                  onSuccess={() => {
-                    setSelectedPost(null);
-                    loadHomePosts();
-                    setAllPostsOffset(0);
-                    loadAllPosts(0);
-                  }}
-                  onReserved={() => {
-                    refreshUser();
-                    loadMyAdRequests();
-                  }}
-                />
-              </Suspense>
-            ) : (
-              <>
-                <h1 className="text-lg font-semibold text-[var(--tg-theme-text-color)]">All posts</h1>
-                {allPostsLoading && allPosts.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
-            ) : allPosts.length === 0 ? (
-              <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-8 text-center text-sm text-[var(--tg-theme-hint-color)]">
-                No posts yet. Send or forward a message to the bot to add one.
-              </p>
-            ) : (
-              <>
-                <p className="text-xs text-[var(--tg-theme-hint-color)]">{allPostsTotal} post{allPostsTotal !== 1 ? 's' : ''}</p>
-                <ul className="space-y-3 max-h-[60vh] overflow-y-auto pb-4" style={{ scrollbarWidth: 'thin' }}>
-                  {allPosts.map((post) => {
-                    const fileId = getPostPhotoFileId(post.content);
-                    const imgSrc = TELEGBOT_URL && fileId ? `${TELEGBOT_URL}/file/${fileId}` : null;
-                    return (
-                      <li key={post.id}>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedPost(post)}
-                          className="w-full flex gap-3 rounded-2xl overflow-hidden bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 shadow-sm p-0 text-left"
-                        >
-                        <div className="shrink-0 w-20 h-20 rounded-l-2xl overflow-hidden bg-[var(--tg-theme-hint-color)]/10">
-                          {imgSrc ? (
-                            <img
-                              src={imgSrc}
-                              alt=""
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[var(--tg-theme-hint-color)] text-xs p-2 text-center">
-                              {(() => {
-                                const p = getPostPreview(post.content);
-                                return p.length > 18 ? `${p.slice(0, 18)}…` : p;
-                              })()}
-                            </div>
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1 py-2 pr-3 flex flex-col justify-center">
-                          <p className="text-sm text-[var(--tg-theme-text-color)] break-words line-clamp-2">
-                            {getPostPreview(post.content)}
-                          </p>
-                          <p className="mt-0.5 text-xs text-[var(--tg-theme-hint-color)]">
-                            {new Date(post.createdAt).toLocaleString()}
-                          </p>
-                        </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {hasMorePosts && (
-                  <button
-                    type="button"
-                    onClick={loadMoreAllPosts}
-                    disabled={allPostsLoading}
-                    className="w-full rounded-xl border border-[var(--tg-theme-hint-color)]/30 py-2 text-sm font-medium text-[var(--tg-theme-text-color)] disabled:opacity-50"
-                  >
-                    {allPostsLoading ? 'Loading…' : 'Load more'}
-                  </button>
-                )}
-              </>
-            )}
-              </>
-            )}
-          </div>
-        )}
-
-        {tab === 'profile' && (
+        ) : (
           <div className="space-y-4">
             {/* <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
               <p className="text-xs text-[var(--tg-theme-hint-color)]">Name</p>
@@ -787,10 +876,17 @@ function App() {
             <div className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] p-4">
               <p className="text-xs text-[var(--tg-theme-hint-color)]">Account balance</p>
               <p className="text-lg font-semibold text-[var(--tg-theme-text-color)]">{accountBalanceFormatted} USDT</p>
-              <p className="text-xs text-[var(--tg-theme-hint-color)]">Deposited − Withdrawn − Reserved</p>
+              <p className="text-xs text-[var(--tg-theme-hint-color)]">Deposited + Ads payment − Reserved − Spent on ads − Withdrawn</p>
               {(user?.totalReserved ?? '0') !== '0' && (
                 <p className="mt-1 text-xs text-[var(--tg-theme-hint-color)]">Reserved: {reservedFormatted} USDT</p>
               )}
+              <button
+                type="button"
+                onClick={() => setShowFundsView(true)}
+                className="mt-2 text-xs font-medium text-[var(--tg-theme-button-color)]"
+              >
+                Click for details
+              </button>
             </div>
 
             <div>
@@ -851,6 +947,73 @@ function App() {
                     </li>
                   ))}
                 </ul>
+              )}
+            </div>
+
+            <div className="mt-4">
+              <h2 className="mb-2 text-sm font-medium text-[var(--tg-theme-hint-color)]">My posts</h2>
+              {homePostsLoading && !homePosts?.length ? (
+                <p className="py-4 text-center text-sm text-[var(--tg-theme-hint-color)]">Loading…</p>
+              ) : !homePosts?.length ? (
+                <p className="rounded-xl bg-[var(--tg-theme-secondary-bg-color)] py-6 text-center text-sm text-[var(--tg-theme-hint-color)]">
+                  No posts yet. Send or forward a message to the bot to add one.
+                </p>
+              ) : (
+                <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1" style={{ scrollbarWidth: 'thin' }}>
+                  {homePosts.slice(0, 9).map((post) => {
+                    const fileId = getPostPhotoFileId(post.content);
+                    const imgSrc = TELEGBOT_URL && fileId ? `${TELEGBOT_URL}/file/${fileId}` : null;
+                    return (
+                      <button
+                        key={post.id}
+                        type="button"
+                        onClick={() => setSelectedPost(post)}
+                        className="relative flex shrink-0 w-28 h-28 rounded-2xl overflow-hidden bg-[var(--tg-theme-secondary-bg-color)] border border-[var(--tg-theme-hint-color)]/15 shadow-sm text-left"
+                      >
+                        {imgSrc ? (
+                          <>
+                            <img
+                              src={imgSrc}
+                              alt=""
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
+                            <div className="absolute bottom-0 left-0 right-0 py-1 px-1.5 bg-black/50 text-[10px] text-white/95 text-center">
+                              {new Date(post.createdAt).toLocaleDateString()}
+                            </div>
+                          </>
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center">
+                            <p className="line-clamp-3 text-xs text-[var(--tg-theme-text-color)] break-words flex-1 min-h-0">
+                              {getPostPreview(post.content)}
+                            </p>
+                            <p className="text-[10px] text-[var(--tg-theme-hint-color)] mt-auto">
+                              {new Date(post.createdAt).toLocaleDateString()}
+                            </p>
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => setShowAllPostsView(true)}
+                    className="flex shrink-0 w-28 h-28 rounded-2xl overflow-hidden relative items-center justify-center border border-[var(--tg-theme-hint-color)]/15 shadow-sm bg-[var(--tg-theme-secondary-bg-color)]"
+                  >
+                    <span className="absolute inset-0 bg-black/50 backdrop-blur-sm" aria-hidden />
+                    <span className="relative z-10 text-center px-2 text-white">
+                      {homePostsTotal > 9 ? (
+                        <>
+                          <span className="block text-lg font-semibold drop-shadow">+{homePostsTotal - 9}</span>
+                          <span className="block text-xs opacity-90 drop-shadow">more</span>
+                        </>
+                      ) : (
+                        <span className="block text-xs font-medium drop-shadow">{homePostsTotal} post{homePostsTotal !== 1 ? 's' : ''}</span>
+                      )}
+                      <span className="block text-xs font-medium mt-1 drop-shadow">Tap to see all posts</span>
+                    </span>
+                  </button>
+                </div>
               )}
             </div>
           </div>

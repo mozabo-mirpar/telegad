@@ -10,6 +10,8 @@ import { AddChannelDto, UpdateChannelDto } from '../user-channel/dto/add-channel
 import { PostService } from '../post/post.service';
 import { UpdatePostDto } from '../post/dto/update-post.dto';
 import { AdRequestService } from '../ad-request/ad-request.service';
+import { DepositService } from '../deposit/deposit.service';
+import { BalanceTransactionService } from '../balance-transaction/balance-transaction.service';
 
 function toMeResponse(user: User) {
   const name = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.telegramUsername || user.telegramId;
@@ -35,11 +37,67 @@ export class UserController {
     private readonly userChannelService: UserChannelService,
     private readonly postService: PostService,
     private readonly adRequestService: AdRequestService,
+    private readonly depositService: DepositService,
+    private readonly balanceTransactionService: BalanceTransactionService,
   ) {}
 
   @Get('me')
   async getMe(@CurrentUser() user: User) {
     return toMeResponse(user);
+  }
+
+  /** Balance = totalDeposited + totalAddsPayment - totalReserved - totalSpentOnAds - totalWithdrawn. */
+  @Get('me/balance')
+  async getBalance(@CurrentUser() user: User) {
+    const deposited = BigInt(user.totalDeposited ?? '0');
+    const addsPayment = BigInt(user.totalAddsPayment ?? '0');
+    const reserved = BigInt(user.totalReserved ?? '0');
+    const spentOnAds = BigInt(user.totalSpentOnAds ?? '0');
+    const withdrawn = BigInt(user.totalWithdrawn ?? '0');
+    const balance = deposited + addsPayment - reserved - spentOnAds - withdrawn;
+    return { balance: (balance < 0n ? 0n : balance).toString() };
+  }
+
+  /** Merged balance transactions (reserved, reserved_refund, adds_payment, spent_on_ad, withdraw). */
+  @Get('me/transactions')
+  async getTransactions(
+    @CurrentUser() user: User,
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+  ) {
+    const take = limit != null ? Math.min(100, Math.max(1, parseInt(limit, 10) || 20)) : 50;
+    const skip = offset != null ? Math.max(0, parseInt(offset, 10) || 0) : 0;
+    return this.balanceTransactionService.getByUserId(user.id, take, skip);
+  }
+
+  /** Stored deposits; optional ?refresh=true to fetch from Depositron. Only fetches if last update was more than 10 minutes ago. */
+  @Get('me/deposits')
+  async getDeposits(
+    @CurrentUser() user: User,
+    @Query('refresh') refresh?: string,
+  ) {
+    const deposits = await this.depositService.getByUserId(user.id);
+    const u = await this.userService.findOne(user.id);
+    const lastUpdated = u?.depositsLastFetchedAt ?? null;
+
+    const doRefresh = refresh === 'true' || refresh === '1';
+    if (doRefresh && lastUpdated) {
+      const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000);
+      if (lastUpdated > tenMinutesAgo) {
+        return { deposits, lastUpdated: lastUpdated.toISOString() };
+      }
+    }
+    if (doRefresh) {
+      const result = await this.depositService.fetchAndSaveDeposits(user.id);
+      return {
+        deposits: result.deposits,
+        lastUpdated: result.lastUpdated?.toISOString() ?? null,
+      };
+    }
+    return {
+      deposits,
+      lastUpdated: lastUpdated?.toISOString() ?? null,
+    };
   }
 
   @Post('me/deposit-address')

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { User, NetworksResponse, Withdraw, UserChannel, Post, PostsResponse, AvailableChannelsResponse, AdRequest } from '../types';
+import type { User, NetworksResponse, Withdraw, UserChannel, Post, PostsResponse, AvailableChannelsResponse, AdRequest, BalanceTransaction, Deposit } from '../types';
 
 const PRODUCTION_API_URL = 'https://api-telegad.paytopedia.top';
 
@@ -27,6 +27,15 @@ export const userApi = {
         headers: { 'X-Telegram-Init-Data': initData },
       })
       .then((res) => res.data),
+
+  getBalance: (): Promise<{ balance: string }> =>
+    api.get('/users/me/balance').then((res) => res.data),
+
+  getTransactions: (limit?: number, offset?: number): Promise<BalanceTransaction[]> =>
+    api.get<BalanceTransaction[]>('/users/me/transactions', { params: { limit, offset } }).then((res) => res.data),
+
+  getDeposits: (refresh?: boolean): Promise<{ deposits: Deposit[]; lastUpdated: string | null }> =>
+    api.get<{ deposits: Deposit[]; lastUpdated: string | null }>('/users/me/deposits', { params: refresh ? { refresh: 'true' } : {} }).then((res) => res.data),
 
   ensureDepositAddress: (): Promise<{ evmAddress: string; addresses: { type: string; address: string }[] }> =>
     api.post('/users/me/deposit-address').then((res) => res.data),

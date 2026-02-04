@@ -2595,3 +2595,267 @@ Telegad API running at http://localhost:9383
 [32m[Nest] 3997034  - [39m02/03/2026, 10:47:00 PM [32m    LOG[39m [38;5;3m[AdRequestService] [39m[32m[processDueApprovedAds] request 2efb578b-9d97-4e5d-9620-a32dd711e122 calling telegbot.sendMessageToChannel(@telegad_test, ...)[39m
 [32m[Nest] 3997034  - [39m02/03/2026, 10:47:00 PM [32m    LOG[39m [38;5;3m[AdRequestService] [39m[32m[processDueApprovedAds] request 2efb578b-9d97-4e5d-9620-a32dd711e122 telegbot result: ok=true messageId=13[39m
 [32m[Nest] 3997034  - [39m02/03/2026, 10:47:00 PM [32m    LOG[39m [38;5;3m[AdRequestService] [39m[32m[processDueApprovedAds] request 2efb578b-9d97-4e5d-9620-a32dd711e122 -> post_approved messageId=13[39m
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +52ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +6ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +119ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTelegbotModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:25 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +488ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBalanceTransactionModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdRequestModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserChannelModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +53ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/transactions, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposits, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available/:channelId, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/requests, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id/refresh-stats, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/approve, PATCH} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/disapprove, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/cancel, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostController {/webhook}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/webhook/incoming-post, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 937262  - [39m02/04/2026, 9:58:26 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +226ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +61ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +78ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTelegbotModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:27 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +351ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBalanceTransactionModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdRequestModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserChannelModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +49ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/transactions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposits, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available/:channelId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/requests, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id/refresh-stats, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/approve, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/disapprove, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/cancel, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostController {/webhook}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/webhook/incoming-post, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 948703  - [39m02/04/2026, 10:05:28 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +186ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +77ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +5ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +77ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTelegbotModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +327ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:19 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBalanceTransactionModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdRequestModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserChannelModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +51ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +6ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/transactions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposits, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available/:channelId, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/requests, GET} route[39m[38;5;3m +7ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id/refresh-stats, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/approve, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/disapprove, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/cancel, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostController {/webhook}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/webhook/incoming-post, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 964700  - [39m02/04/2026, 10:15:20 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +189ms[39m
+Telegad API running at http://localhost:9383
+
+> telegad-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +73ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositronModule dependencies initialized[39m[38;5;3m +112ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlutonModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEvmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTelegbotModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:33 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNetworksModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +479ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBalanceTransactionModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDepositModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWithdrawModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdRequestModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserChannelModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNetworksController {/networks}:[39m[38;5;3m +67ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/networks, GET} route[39m[38;5;3m +22ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/balance, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/transactions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposits, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/deposit-address, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/refresh-balance, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraws, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/withdraw, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/available/:channelId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/requests, GET} route[39m[38;5;3m +8ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/channels/:id/refresh-stats, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/approve, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/disapprove, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id/cancel, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/ad-requests/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/me/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostController {/webhook}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/webhook/incoming-post, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 983349  - [39m02/04/2026, 10:26:34 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +293ms[39m
+Telegad API running at http://localhost:9383

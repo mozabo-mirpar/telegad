@@ -7,6 +7,7 @@ import { Post } from '../post/entities/post.entity';
 import { UserModule } from '../user/user.module';
 import { WithdrawModule } from '../withdraw/withdraw.module';
 import { TelegbotModule } from '../telegbot/telegbot.module';
+import { BalanceTransactionModule } from '../balance-transaction/balance-transaction.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { TelegbotModule } from '../telegbot/telegbot.module';
     forwardRef(() => UserModule),
     forwardRef(() => WithdrawModule),
     TelegbotModule,
+    BalanceTransactionModule,
   ],
   providers: [AdRequestService],
   exports: [AdRequestService],

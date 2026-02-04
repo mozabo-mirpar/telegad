@@ -42,6 +42,10 @@ export class User extends BaseEntity {
   @Column({ type: 'varchar', length: 78, nullable: true, default: '0' })
   totalAddsPayment: string | null;
 
+  /** When deposits list was last fetched from Depositron (for Funds page). */
+  @Column({ type: 'timestamp', nullable: true })
+  depositsLastFetchedAt: Date | null;
+
   get domain(): string {
     return 'user';
   }

@@ -8,6 +8,7 @@ import { Post } from '../post/entities/post.entity';
 import { UserService } from '../user/user.service';
 import { WithdrawService } from '../withdraw/withdraw.service';
 import { TelegbotService } from '../telegbot/telegbot.service';
+import { BalanceTransactionService } from '../balance-transaction/balance-transaction.service';
 
 /** Parse channel postPrice string to amount in smallest units (6 decimals). Handles "100", "0.5", "1000000". */
 function parsePostPriceToSmallestUnit(postPrice: string | null): bigint {
@@ -74,6 +75,7 @@ export class AdRequestService {
     private readonly userService: UserService,
     private readonly withdrawService: WithdrawService,
     private readonly telegbot: TelegbotService,
+    private readonly balanceTransactionService: BalanceTransactionService,
   ) {}
 
   /** Create ad request (reserve). Deducts channel postPrice from user balance (totalReserved). */
@@ -109,7 +111,16 @@ export class AdRequestService {
       postId,
       status: 'selection' as AdRequestStatus,
     });
-    return this.repo.save(request);
+    const saved = await this.repo.save(request);
+    if (price > 0n) {
+      await this.balanceTransactionService.create({
+        userId,
+        type: 'reserved',
+        amount: (-price).toString(),
+        adRequestId: saved.id,
+      });
+    }
+    return saved;
   }
 
   /** Requests I sent (as requester). */
@@ -157,6 +168,12 @@ export class AdRequestService {
     const current = BigInt(user.totalReserved ?? '0');
     const newReserved = current > price ? current - price : 0n;
     await this.userService.update(requesterId, { totalReserved: newReserved.toString() });
+    await this.balanceTransactionService.create({
+      userId: requesterId,
+      type: 'reserved_refund',
+      amount: price.toString(),
+      adRequestId: request.id,
+    });
   }
 
   /** When ad is posted: release reserved and add to requester totalSpentOnAds; add to channel owner totalAddsPayment. */
