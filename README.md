@@ -1,53 +1,112 @@
 # Telegad — Ads Marketplace Mini App
 
-MVP Telegram Mini App for an ads marketplace connecting channel owners and advertisers. See [PROJECT_PLAN.md](./PROJECT_PLAN.md) for the full roadmap.
+A **Telegram Mini App** that connects **channel owners** and **advertisers** for sponsored posts. Advertisers deposit USDT (via EVM/Depositron), request ads on channels, and channel owners approve and get paid. Funds are held in escrow until the ad is posted and verified.
 
-## Quick Start
+---
 
-### Prerequisites
+## What It Does
 
-- Node.js 18+
-- PostgreSQL
-- Telegram bot token from [@BotFather](https://t.me/BotFather)
+- **Channel owners** add their Telegram channels, set a post price, and receive ad requests. They approve or disapprove requests; when approved, the advertiser’s post is published to their channel by the bot. After the ad stays live for the agreed duration, the channel owner is paid from escrow.
+- **Advertisers** create posts (by sending or forwarding messages to the bot), browse available channels, and send ad requests. They deposit USDT to a personal deposit address; the requested amount is reserved when a channel owner approves. When the ad is posted, the reserved amount is released (spent on the ad) and the channel owner is credited.
 
-### Backend
+The app uses **Telegram initData** for authentication, **Depositron** for EVM deposit addresses and balance, and a **telegbot** service to post ads and verify they remain on the channel.
 
-```bash
-cd backend
-cp env.example .env
-# Edit .env: set TELEGRAM_BOT_TOKEN, database credentials
-npm install
-npm run start:dev
+---
+
+## Features
+
+### Authentication & User
+
+- **Seamless Telegram auth** — Users open the Mini App from Telegram; the app validates `initData` and creates or updates the user. No separate login.
+- **Profile** — View account balance (deposited + ads payment − reserved − spent on ads − withdrawn), manage channels, and manage posts. **Click for details** on the balance opens the full funds view (transactions, withdraws, deposits).
+
+### Balance & Funds
+
+- **Balance** — Shown on Home and Profile. Formula: `totalDeposited + totalAddsPayment − totalReserved − totalSpentOnAds − totalWithdrawn`.
+- **Click for details** (from Home or Profile balance) opens:
+  - Balance summary
+  - **Withdraw** and **Deposit** actions
+  - **Transaction history** — All balance movements (reserved, reserved refund, ads payment, spent on ad, withdraw) in one list with type and amount
+  - **Withdraw requests** — List of withdraws with status (pending, quoted, approved, sent, failed)
+  - **Deposits** — List of on-chain deposits with “Refresh from Depositron” (throttled to once per 10 minutes)
+- **Deposit** — User gets an EVM deposit address (Depositron). Deposits are tracked and `totalDeposited` is updated when the backend syncs with Depositron.
+- **Withdraw** — User requests a withdrawal to an EVM address; backend processes via hot wallet (e.g. Base). Pending withdraws reduce available balance.
+
+### Channels (Channel Owners)
+
+- **Add channel** — Link a Telegram channel by username; add the bot as admin. Set post price (USDT) and ad duration (hours).
+- **My channels** — List your channels with subscriber count, post price, and ad duration. Edit price/duration or delete. Channel info cannot be updated while an ad request is in progress (selection, approved, or posted but not yet paid).
+
+### Posts (Advertisers)
+
+- **Create post** — Send or forward a message to the bot; it appears as a post in the Mini App. Optionally schedule publish time.
+- **My posts** — Shown on Profile: grid of posts and **Tap to see all posts** for the full list with Load more.
+- **Post detail** — View post, schedule, and **Request ad** to pick a channel and send an ad request.
+
+### Ad Requests
+
+- **Advertiser flow** — Choose a channel from available channels, attach a post, and send a request. Amount is reserved from balance. You can cancel or delete while in “selection”. After the channel owner approves, the ad is posted by the bot; when the post is verified for the full duration, the reserved amount is spent and the channel owner is paid.
+- **Channel owner flow** — **Requests for your channels** on Home lists incoming requests (selection or approved). Approve or disapprove. If approved, the bot posts the creative at the scheduled time; you are paid after verification.
+- **Your requests** — List of ad requests you sent, with status and option to delete if still in selection.
+
+### Backend Jobs
+
+- **Ad posting** — Cron job picks approved ad requests that are due, sends the post to the channel via telegbot, records `postedAt` and content snapshot, releases reserve and credits the channel owner.
+- **Ad payment verification** — Cron job checks that posted ads are still on the channel for the agreed duration and that content matches; then sets `paidAt`.
+- **Withdraw processing** — Jobs move withdraws through pending → quoted → approved → sent (or failed) using EVM and Pluton APIs.
+
+### Tech Stack
+
+- **Backend**: NestJS, TypeScript, TypeORM, PostgreSQL
+- **Frontend**: Vite, React, Tailwind CSS
+- **Auth**: Telegram Mini App `initData` (HMAC-SHA256)
+- **Deposits**: Depositron (EVM deposit addresses and status)
+- **Withdraws**: Hot wallet (e.g. Base) + Pluton for quotes/bridge
+- **Bot/Posting**: Separate telegbot service (Telegram API) for posting and channel checks
+
+---
+
+## Project Structure
+
+```
+telegad-back/
+├── backend/          # NestJS API
+│   └── src/
+│       ├── ad-request/      # Ad request lifecycle, approval, posting jobs
+│       ├── auth/            # Telegram initData validation, current user
+│       ├── balance-transaction/  # Balance movement records
+│       ├── deposit/         # Depositron fetch & store deposits
+│       ├── depositron/       # Depositron API client
+│       ├── evm/              # EVM transfers (withdraw)
+│       ├── networks/         # Public networks/tokens (withdraw UI)
+│       ├── pluton/           # Pluton API (quote, etc.)
+│       ├── post/             # Posts (from telegbot webhook + CRUD)
+│       ├── telegbot/         # Telegbot API client (post to channel, get message)
+│       ├── user/             # User, balance, deposits, transactions, withdraws
+│       ├── user-channel/     # Channel listings
+│       └── withdraw/         # Withdraw requests & processing
+├── frontend/         # Vite + React Mini App
+│   └── src/
+│       ├── App.tsx           # Tabs: Home, Profile; overlays: funds, all posts, post detail
+│       ├── DepositModal.tsx
+│       ├── WithdrawModal.tsx
+│       ├── AddChannelModal.tsx / EditChannelModal.tsx
+│       ├── CreatePostModal.tsx / PostDetailModal.tsx
+│       └── services/api.ts
+├── README.md         # This file
+├── setup.md          # Setup and run instructions
+└── PROJECT_PLAN.md  # Roadmap and phases
 ```
 
-API runs at `http://localhost:3000`.
+---
 
-### Frontend
+## Documentation
 
-```bash
-cd frontend
-npm install
-# Set VITE_API_URL if backend is not at localhost:3000
-npm run dev
-```
+- **[setup.md](./setup.md)** — Prerequisites, environment variables, how to run the backend and frontend, and how to run the app as a Telegram Mini App.
+- **[PROJECT_PLAN.md](./PROJECT_PLAN.md)** — Roadmap, phases, and design decisions.
 
-Frontend runs at `http://localhost:5173`.
+---
 
-### Run as Telegram Mini App
+## License
 
-1. Create a bot with @BotFather.
-2. Set the Mini App URL: Bot Settings → Menu Button or use a `web_app` Inline Keyboard / Menu Button pointing to your deployed frontend URL.
-3. For local testing: use [ngrok](https://ngrok.com/) or similar to expose `http://localhost:5173` and use that HTTPS URL in the bot.
-4. Open the Mini App from Telegram; it will authenticate and show the user's name.
-
-### API
-
-| Method | Endpoint  | Auth                      | Description                    |
-|--------|-----------|---------------------------|--------------------------------|
-| GET    | /users/me | `X-Telegram-Init-Data`    | Create/update user, return it  |
-
-## Env vars
-
-- `TELEGRAM_BOT_TOKEN` — Bot token from BotFather
-- `DATABASE_*` — PostgreSQL connection
-- `VITE_API_URL` — Backend URL (frontend)
+Proprietary. See repository owner for terms.
